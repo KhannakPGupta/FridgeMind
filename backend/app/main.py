@@ -21,6 +21,10 @@ async def lifespan(app: FastAPI):
     # Initialize and seed database if necessary
     seed_database()
 
+    # Warm up trained ML retrieval & Learning-to-Rank pipeline
+    from backend.app.ml.model_store import get_ml_pipeline
+    get_ml_pipeline()
+
     if settings.GEMINI_API_KEY:
         logger.info("Google Gemini API is configured.")
     else:
@@ -132,8 +136,9 @@ if frontend_dist:
         if full_path.startswith("api") or full_path in ("docs", "redoc", "openapi.json"):
             raise HTTPException(status_code=404, detail="Not Found")
 
-        file_path = frontend_dist / full_path
-        if file_path.is_file():
+        resolved_dist = frontend_dist.resolve()
+        file_path = (frontend_dist / full_path).resolve()
+        if file_path.is_relative_to(resolved_dist) and file_path.is_file():
             return FileResponse(file_path)
 
         return FileResponse(frontend_dist / "index.html")

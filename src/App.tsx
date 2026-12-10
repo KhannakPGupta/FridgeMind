@@ -4,11 +4,13 @@ import {
   getRecipeRecommendations,
   normalizeManualIngredients,
   getRecipeNutrition,
+  calculateRecipeNutrition,
   checkApiHealth,
   fetchRecipeSubstitutions,
   lookupSubstitutions,
   substituteRecipeIngredient,
   fetchCatalogStats,
+  logRecipeFeedback,
   type Ingredient,
   type RecipeIngredient,
   type Recipe,
@@ -575,7 +577,7 @@ function DoodleSprinkles() {
 
 // ─── Screen 1: Home ───────────────────────────────────────────────────────────
 
-function HomeScreen({ onNavigate }: { onNavigate: (s: Screen) => void }) {
+function HomeScreen({ onNavigate, onSurpriseMe }: { onNavigate: (s: Screen) => void; onSurpriseMe: () => void }) {
   const [eyes, setEyes] = useState({ x: 0, y: 0 })
   const [catalogStats, setCatalogStats] = useState<CatalogStats | null>(null)
   const [showCatalogModal, setShowCatalogModal] = useState(false)
@@ -651,7 +653,7 @@ function HomeScreen({ onNavigate }: { onNavigate: (s: Screen) => void }) {
                 Let's Cook! →
               </button>
               <button
-                onClick={() => onNavigate('results')}
+                onClick={onSurpriseMe}
                 className="bg-yellow text-olive font-body font-bold px-8 py-4 rounded-2xl text-lg hover:scale-[1.03] active:scale-[0.97] transition-transform border-2 border-olive/10 shadow-sm"
               >
                 Surprise Me! ✨
@@ -1081,12 +1083,33 @@ function IngredientsScreen({ onNavigate, ingredients, setIngredients }: { onNavi
   const [draggingId, setDraggingId] = useState<number | null>(null)
   const nextId = useRef(Math.max(0, ...ingredients.map(item => item.id)) + 1)
 
-  function add(name?: string, emoji?: string) {
+  async function add(name?: string, emoji?: string) {
     const n = (name ?? newName).trim()
-    if (!n || ingredients.some(item => item.name.toLowerCase() === n.toLowerCase())) return
-    const shelf: 'use_first' | 'fresh_finds' = isPerishable(n) ? 'use_first' : 'fresh_finds'
-    setIngredients(p => [...p, { id: nextId.current++, name: n, qty: '1', emoji: emoji ?? getEmoji(n), shelf }])
+    if (!n) return
     if (!name) setNewName('')
+
+    // Normalize manually typed ingredients via backend so regional aliases & shelves stay accurate
+    let itemToAdd: Ingredient | null = null
+    if (!name) {
+      try {
+        const normalized = await normalizeManualIngredients([n])
+        if (normalized.length > 0) {
+          itemToAdd = { ...normalized[0], id: nextId.current++ }
+        }
+      } catch {
+        // Fallback below
+      }
+    }
+
+    if (!itemToAdd) {
+      const shelf: 'use_first' | 'fresh_finds' = isPerishable(n) ? 'use_first' : 'fresh_finds'
+      itemToAdd = { id: nextId.current++, name: n, qty: '1', emoji: emoji ?? getEmoji(n), shelf }
+    }
+
+    setIngredients(p => {
+      if (p.some(item => item.name.toLowerCase() === itemToAdd!.name.toLowerCase())) return p
+      return [...p, itemToAdd!]
+    })
   }
 
   function toggleShelf(id: number, e?: React.MouseEvent) {
@@ -1291,9 +1314,16 @@ function VibeScreen({ onNavigate, onFind, initialPreferences, ingredients }: { o
     try {
       const res = await getRecipeRecommendations(ingredients, nextPreferences, selectedTheme, surprise)
       const finalTheme = (['cozy', 'spicy', 'fresh', 'chef'].includes(res.theme) ? res.theme : selectedTheme) as VibeTheme
-      window.setTimeout(() => onFind(finalTheme, nextPreferences, res.recipes.length ? res.recipes : undefined), 1200)
+      const resolvedRecipes = res.source === 'offline_fallback' ? undefined : res.recipes
+      window.setTimeout(() => {
+        setGenerating(false)
+        onFind(finalTheme, nextPreferences, resolvedRecipes)
+      }, 350)
     } catch {
-      window.setTimeout(() => onFind(selectedTheme, nextPreferences), 1200)
+      window.setTimeout(() => {
+        setGenerating(false)
+        onFind(selectedTheme, nextPreferences)
+      }, 350)
     }
   }
 
@@ -1441,7 +1471,7 @@ function VibeScreen({ onNavigate, onFind, initialPreferences, ingredients }: { o
 
 // ─── Screen 5: Results ───────────────────────────────────────────────────────
 
-function ResultsScreen({ onNavigate, onViewRecipe, onStartOver, theme, ingredients, recipes = RECIPES }: { onNavigate: (s: Screen) => void; onViewRecipe: (recipe: Recipe) => void; onStartOver: () => void; theme: VibeTheme; ingredients: Ingredient[]; recipes?: Recipe[] }) {
+function ResultsScreen({ onNavigate, onViewRecipe, onStartOver, theme, ingredients, preferences, recipes = RECIPES }: { onNavigate: (s: Screen) => void; onViewRecipe: (recipe: Recipe) => void; onStartOver: () => void; theme: VibeTheme; ingredients: Ingredient[]; preferences: Preferences; recipes?: Recipe[] }) {
   // Deduplicate incoming recipes by clean name
   const uniqueRecipes = useMemo(() => {
     const seen = new Set<string>()
@@ -1459,31 +1489,54 @@ function ResultsScreen({ onNavigate, onViewRecipe, onStartOver, theme, ingredien
   })
   const [filter, setFilter] = useState<string | null>(null)
   const [recipeOrder, setRecipeOrder] = useState(uniqueRecipes.map(recipe => recipe.id))
+  const [isShuffled, setIsShuffled] = useState(false)
 
   useEffect(() => {
     setRecipeOrder(uniqueRecipes.map(recipe => recipe.id))
+    setIsShuffled(false)
   }, [uniqueRecipes])
 
   function toggleSave(id: number) {
     setSaved(prev => {
       const n = new Set(prev)
-      n.has(id) ? n.delete(id) : n.add(id)
+      const adding = !n.has(id)
+      adding ? n.add(id) : n.delete(id)
       localStorage.setItem('fridgemind-saved', JSON.stringify([...n]))
+      if (adding) {
+        logRecipeFeedback(id, 'save', ingredients, preferences)
+      }
       return n
     })
   }
 
   const allTags = [...new Set(uniqueRecipes.flatMap(r => r.tags))]
   const pantryNames = new Set(ingredients.map(item => item.name.toLowerCase()))
-  const pantryMatch = (recipe: Recipe) => recipe.ingredients.filter(item => pantryNames.has(item.name.toLowerCase())).length
+  const pantryMatch = (recipe: Recipe) =>
+    recipe.matched_ingredients
+      ? recipe.matched_ingredients.length
+      : recipe.ingredients.filter(item => pantryNames.has(item.name.toLowerCase())).length
+
+  // Respect ML ranker ordering by default, and preserve user shuffle when shuffled
   const orderedRecipes = recipeOrder
     .map(id => uniqueRecipes.find(recipe => recipe.id === id)!)
     .filter(Boolean)
-    .sort((a, b) => (b.match ?? pantryMatch(b)) - (a.match ?? pantryMatch(a)))
   const displayed = filter ? orderedRecipes.filter(r => r.tags.includes(filter)) : orderedRecipes
 
   function shuffleRecipes() {
-    setRecipeOrder(previous => [...previous].sort(() => Math.random() - 0.5))
+    setIsShuffled(true)
+    setRecipeOrder(previous => {
+      const next = [...previous]
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[next[i], next[j]] = [next[j], next[i]]
+      }
+      return next
+    })
+  }
+
+  function resetBestMatchOrder() {
+    setIsShuffled(false)
+    setRecipeOrder(uniqueRecipes.map(recipe => recipe.id))
   }
 
   return (
@@ -1527,10 +1580,31 @@ function ResultsScreen({ onNavigate, onViewRecipe, onStartOver, theme, ingredien
                 </button>
               ))}
             </div>
-            <button onClick={shuffleRecipes} className="flex items-center gap-2 bg-yellow text-olive font-body font-bold px-5 py-2.5 rounded-full text-xs hover:scale-105 transition-transform border border-yellow/60 shadow-sm">
-              🎲 Shuffle recipes
-            </button>
+            <div className="flex items-center gap-2">
+              {isShuffled && (
+                <button onClick={resetBestMatchOrder} className="bg-cream text-olive font-body font-bold px-4 py-2.5 rounded-full text-xs border border-yellow/60 hover:bg-vanilla transition-colors">
+                  ↺ Best match
+                </button>
+              )}
+              <button onClick={shuffleRecipes} className="flex items-center gap-2 bg-yellow text-olive font-body font-bold px-5 py-2.5 rounded-full text-xs hover:scale-105 transition-transform border border-yellow/60 shadow-sm">
+                🎲 Shuffle recipes
+              </button>
+            </div>
           </div>
+
+          {displayed.length === 0 && (
+            <div className="bg-cream rounded-3xl p-10 border border-yellow/40 text-center mb-10 shadow-sm">
+              <div className="text-5xl mb-3">🥗</div>
+              <h3 className="font-heading text-2xl font-semibold text-olive mb-2">No recipes matched all your strict filters</h3>
+              <p className="font-body text-olive/60 text-sm mb-5">We kept your dietary constraints strict for safety. Try relaxing a tag or adjusting your preferences.</p>
+              <button
+                onClick={() => onNavigate('vibe')}
+                className="bg-tomato text-white font-body font-bold px-6 py-3 rounded-xl text-sm hover:bg-[#D4614F] transition-colors"
+              >
+                ← Adjust dietary preferences
+              </button>
+            </div>
+          )}
 
           {/* Recipe grid */}
           <div className="grid md:grid-cols-2 gap-6 mb-10">
@@ -1691,11 +1765,13 @@ function RecipeDetailScreen({
   recipe,
   onNavigate,
   pantry,
+  preferences,
   onUpdateRecipe,
 }: {
   recipe: Recipe
   onNavigate: (screen: Screen) => void
   pantry: Ingredient[]
+  preferences: Preferences
   onUpdateRecipe?: (recipe: Recipe) => void
 }) {
   const [currentRecipe, setCurrentRecipe] = useState<Recipe>(recipe)
@@ -1739,27 +1815,32 @@ function RecipeDetailScreen({
   useEffect(() => {
     let isMounted = true
     setLoadingNutrition(true)
-    getRecipeNutrition(currentRecipe.id, servings)
+    const baseServings = currentRecipe.servings || 2
+    calculateRecipeNutrition(currentRecipe.ingredients, servings, baseServings)
+      .then(data => data ?? getRecipeNutrition(currentRecipe.id, servings))
       .then(data => {
         if (!isMounted) return
         if (data) {
           setNutrition(data)
         } else {
-          // Responsive client-side fallback calculation based on recipe baseline
-          const baseCal = parseInt(currentRecipe.cal) || 300
-          const scaledCal = Math.round((baseCal * servings) / (currentRecipe.servings || 2))
-          const protein = Math.round(18 * (servings / (currentRecipe.servings || 2)))
-          const carbs = Math.round(25 * (servings / (currentRecipe.servings || 2)))
-          const fat = Math.round(14 * (servings / (currentRecipe.servings || 2)))
+          // Offline fallback: per-serving stays constant while total_calories scales with servings
+          const perServingCal = parseInt(currentRecipe.cal) || 300
+          const protein = 18
+          const carbs = 25
+          const fat = 14
           const totalMacroCal = (protein * 4) + (carbs * 4) + (fat * 9)
           setNutrition({
-            calories: scaledCal,
+            calories: perServingCal,
             protein_g: protein,
             carbs_g: carbs,
             fat_g: fat,
+            total_calories: perServingCal * servings,
+            total_protein_g: protein * servings,
+            total_carbs_g: carbs * servings,
+            total_fat_g: fat * servings,
             servings,
             basis: 'USDA FoodData Central estimate',
-            assumptions: 'Standard portion weights',
+            assumptions: `Per-serving estimate (${perServingCal * servings} kcal total for ${servings} servings)`,
             macro_ratios: {
               protein_pct: Math.round(((protein * 4) / totalMacroCal) * 100),
               carbs_pct: Math.round(((carbs * 4) / totalMacroCal) * 100),
@@ -1859,6 +1940,7 @@ function RecipeDetailScreen({
       const res = await substituteRecipeIngredient(currentRecipe, original, substituteWith)
       setCurrentRecipe(res.recipe)
       if (onUpdateRecipe) onUpdateRecipe(res.recipe)
+      logRecipeFeedback(currentRecipe.id, 'swap', pantry, preferences)
       playKitchenChime('complete')
       setSwapToast(res.message)
       setSwapModalOpen(false)
@@ -1870,8 +1952,28 @@ function RecipeDetailScreen({
     }
   }
 
-  const pantryNames = new Set(pantry.map(item => item.name.toLowerCase()))
-  const availableCount = currentRecipe.ingredients.filter(item => pantryNames.has(item.name.toLowerCase())).length
+  const matchedFromBackend = useMemo(
+    () => new Set((currentRecipe.matched_ingredients ?? []).map(m => m.toLowerCase())),
+    [currentRecipe.matched_ingredients]
+  )
+  const pantryKeys = useMemo(() => {
+    const set = new Set<string>()
+    for (const item of pantry) {
+      const lower = item.name.trim().toLowerCase()
+      set.add(lower)
+      if (lower.endsWith('es') && lower.length > 4) set.add(lower.slice(0, -2))
+      if (lower.endsWith('s') && lower.length > 3) set.add(lower.slice(0, -1))
+    }
+    return set
+  }, [pantry])
+  const isIngredientInPantry = (name: string) => {
+    const lower = name.trim().toLowerCase()
+    if (matchedFromBackend.has(lower) || pantryKeys.has(lower)) return true
+    if (lower.endsWith('es') && pantryKeys.has(lower.slice(0, -2))) return true
+    if (lower.endsWith('s') && pantryKeys.has(lower.slice(0, -1))) return true
+    return false
+  }
+  const availableCount = currentRecipe.ingredients.filter(item => isIngredientInPantry(item.name)).length
   const minutes = String(Math.floor(seconds / 60)).padStart(2, '0')
   const remainingSeconds = String(seconds % 60).padStart(2, '0')
 
@@ -1935,13 +2037,27 @@ function RecipeDetailScreen({
                 </div>
               </div>
               {currentRecipe.ingredients.map((item, index) => {
-                const inPantry = pantryNames.has(item.name.toLowerCase())
-                return (
-                <button key={item.name} aria-pressed={checked.has(index)} onClick={() => setChecked(current => {
+                const inPantry = isIngredientInPantry(item.name)
+                const toggleChecked = () => setChecked(current => {
                   const next = new Set(current)
                   next.has(index) ? next.delete(index) : next.add(index)
                   return next
-                })} className={`check-ingredient ${checked.has(index) ? 'is-checked' : ''}`}>
+                })
+                return (
+                <div
+                  key={`${item.name}-${index}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={checked.has(index)}
+                  onClick={toggleChecked}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      toggleChecked()
+                    }
+                  }}
+                  className={`check-ingredient ${checked.has(index) ? 'is-checked' : ''}`}
+                >
                   <span className="custom-check">{checked.has(index) ? '✓' : ''}</span>
                   <IngredientIcon name={item.name} className="w-8 h-8" />
                   <span>{item.name}<em className={inPantry ? 'pantry-have' : 'pantry-need'}>{inPantry ? 'have' : 'need'}</em></span>
@@ -1960,7 +2076,7 @@ function RecipeDetailScreen({
                       <span className="hidden sm:inline">Swap</span>
                     </button>
                   </div>
-                </button>
+                </div>
               )})}
               <div className="substitution-note group">
                 <div className="flex items-center justify-between mb-1.5">
@@ -1989,9 +2105,19 @@ function RecipeDetailScreen({
                   </span>
                 </div>
                 <div className="flex items-baseline justify-between mb-1">
-                  <span className="font-body text-xs text-olive/60">Scaled Total:</span>
-                  <strong className="font-heading text-xl text-tomato">{nutrition?.calories ?? recipe.cal} cal</strong>
+                  <span className="font-body text-xs text-olive/60">Per Serving:</span>
+                  <strong className="font-heading text-xl text-tomato">
+                    {nutrition ? `${nutrition.calories} kcal` : currentRecipe.cal}
+                  </strong>
                 </div>
+                {nutrition && (
+                  <div className="flex items-baseline justify-between mb-1.5">
+                    <span className="font-body text-[11px] text-olive/50">Total ({servings} {servings === 1 ? 'serving' : 'servings'}):</span>
+                    <span className="font-body text-xs font-bold text-olive/75">
+                      {nutrition.total_calories ?? nutrition.calories * servings} kcal
+                    </span>
+                  </div>
+                )}
                 {nutrition?.macro_ratios && (
                   <div>
                     <div className="macro-bar-container" title={`Protein: ${nutrition.macro_ratios.protein_pct}%, Carbs: ${nutrition.macro_ratios.carbs_pct}%, Fat: ${nutrition.macro_ratios.fat_pct}%`}>
@@ -2051,6 +2177,7 @@ function RecipeDetailScreen({
                       setCompleted(true)
                       setTimerRunning(false)
                       playKitchenChime('complete')
+                      logRecipeFeedback(currentRecipe.id, 'cook_complete', pantry, preferences)
                       localStorage.removeItem(storageKey)
                     }}>Finish cooking</button>}
               </div>
@@ -2245,16 +2372,26 @@ export default function App() {
     else window.location.hash = `/${to}`
   }
 
+  async function handleHomeSurprise() {
+    const res = await getRecipeRecommendations(ingredients, preferences, theme, true)
+    const nextTheme = (['cozy', 'spicy', 'fresh', 'chef'].includes(res.theme) ? res.theme : theme) as VibeTheme
+    setTheme(nextTheme)
+    if (res.source !== 'offline_fallback') {
+      setRecipesList(res.recipes)
+    }
+    navigate('results')
+  }
+
   return (
     <div className="min-h-screen overflow-x-hidden">
       <AmbientKitchen />
       <SceneWipe screen={screen} />
       <PersistentFridge screen={screen} ingredientCount={ingredients.length} />
-      {screen === 'home'        && <HomeScreen        onNavigate={navigate} />}
+      {screen === 'home'        && <HomeScreen        onNavigate={navigate} onSurpriseMe={handleHomeSurprise} />}
       {screen === 'input'       && <InputScreen       onNavigate={navigate} onContinue={items => { setIngredients(items); navigate('ingredients') }} />}
       {screen === 'ingredients' && <IngredientsScreen onNavigate={navigate} ingredients={ingredients} setIngredients={setIngredients} />}
-      {screen === 'vibe'        && <VibeScreen onNavigate={navigate} ingredients={ingredients} initialPreferences={preferences} onFind={(nextTheme, nextPreferences, nextRecipes) => { setTheme(nextTheme); setPreferences(nextPreferences); if (nextRecipes?.length) setRecipesList(nextRecipes); navigate('results') }} />}
-      {screen === 'results'     && <ResultsScreen onNavigate={navigate} recipes={recipesList} onStartOver={() => {
+      {screen === 'vibe'        && <VibeScreen onNavigate={navigate} ingredients={ingredients} initialPreferences={preferences} onFind={(nextTheme, nextPreferences, nextRecipes) => { setTheme(nextTheme); setPreferences(nextPreferences); if (nextRecipes !== undefined) setRecipesList(nextRecipes); navigate('results') }} />}
+      {screen === 'results'     && <ResultsScreen onNavigate={navigate} recipes={recipesList} preferences={preferences} onStartOver={() => {
         if (window.confirm('Start fresh and clear your ingredients and preferences?')) {
           setIngredients(INITIAL_INGREDIENTS)
           setPreferences(DEFAULT_PREFERENCES)
@@ -2263,8 +2400,15 @@ export default function App() {
           localStorage.removeItem('fridgemind-saved')
           navigate('home')
         }
-      }} theme={theme} ingredients={ingredients} onViewRecipe={recipe => { setSelectedRecipe(recipe); navigate('recipe') }} />}
-      {screen === 'recipe'      && <RecipeDetailScreen recipe={selectedRecipe} pantry={ingredients} onNavigate={navigate} onUpdateRecipe={setSelectedRecipe} />}
+      }} theme={theme} ingredients={ingredients} onViewRecipe={recipe => {
+        setSelectedRecipe(recipe)
+        logRecipeFeedback(recipe.id, 'view', ingredients, preferences)
+        navigate('recipe')
+      }} />}
+      {screen === 'recipe'      && <RecipeDetailScreen recipe={selectedRecipe} pantry={ingredients} preferences={preferences} onNavigate={navigate} onUpdateRecipe={updated => {
+        setSelectedRecipe(updated)
+        setRecipesList(prev => prev.map(r => r.id === updated.id ? updated : r))
+      }} />}
     </div>
   )
 }

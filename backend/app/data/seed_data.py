@@ -36,7 +36,7 @@ def seed_database():
     recipes = load_baseline_recipes()
     if recipes:
         logger.info("Syncing SQLite database with %d baseline recipes from %s...", len(recipes), BASELINE_JSON_PATH.name)
-        inserted = bulk_insert_recipes(recipes, source="catalog")
+        inserted = bulk_insert_recipes(recipes, source="catalog", upsert_existing=True)
         logger.info("Database sync complete. Total recipes in catalog: %d (New: %d)", get_recipe_count(), inserted)
     else:
         logger.warning("No recipes loaded from baseline dataset.")

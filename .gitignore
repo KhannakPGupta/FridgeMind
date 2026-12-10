@@ -37,4 +37,5 @@ backend/venv/
 .coverage
 htmlcov/
 scratch/
+backend/app/data/raw/
 

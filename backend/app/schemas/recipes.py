@@ -123,5 +123,23 @@ class RecommendResponse(BaseModel):
     recipes: List[RecipeResponse]
     total_found: int
     selected_theme: str
-    source: str = Field(default="catalog", description="'catalog', 'gemini_adapted', or 'hybrid'")
+    source: str = Field(default="ml_lambdarank", description="'ml_lambdarank', 'ml_hybrid', or 'surprise_sampler'")
+
+
+class FeedbackRequest(BaseModel):
+    """User interaction event logged for continual online ML ranker retraining."""
+
+    recipe_id: int
+    action: str = Field(..., pattern="^(view|save|cook_complete|swap|skip)$")
+    pantry: List[str] = Field(default_factory=list)
+    preferences: PreferencesInput = Field(default_factory=PreferencesInput)
+
+
+class FeedbackResponse(BaseModel):
+    """Confirmation of logged feedback event."""
+
+    feedback_id: int
+    status: str = "recorded"
+    total_feedback_events: int
+
 

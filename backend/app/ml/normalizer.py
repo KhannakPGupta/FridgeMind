@@ -1,13 +1,15 @@
-"""Comprehensive World Ingredient Normalizer, Baseline Catalog, and Emoji Mapper.
+"""Comprehensive World Ingredient Normalizer, Baseline Catalog, Role Classifier, and Emoji Mapper.
 
 Covers 350+ ingredients across Indian, East Asian, Mediterranean, Middle Eastern,
-Latin American, European, and African cuisines with shelf perishability categorization.
+Latin American, European, and African cuisines with shelf perishability categorization,
+culinary salience roles (anchor/secondary/staple), and safe canonical matching.
 """
 
 import re
 import difflib
 from dataclasses import dataclass
-from typing import Tuple, Optional, Dict, List
+from functools import lru_cache
+from typing import Tuple, Optional, Dict, List, Set
 
 
 @dataclass(frozen=True)
@@ -69,6 +71,7 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "sweet potato": IngredientDef("Sweet Potato", "Produce", "fresh_finds", "Global", "🥔"),
     "beetroot": IngredientDef("Beetroot", "Produce", "fresh_finds", "Global", "🥔"),
     "radish": IngredientDef("Radish", "Produce", "fresh_finds", "Global", "🥕"),
+    "kimchi": IngredientDef("Kimchi", "Produce", "fresh_finds", "East Asian", "🥬"),
 
     # ── Fresh Herbs ──
     "coriander": IngredientDef("Coriander", "Produce", "use_first", "Indian", "🌿"),
@@ -84,6 +87,8 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
 
     # ── Dairy & Alternatives ──
     "milk": IngredientDef("Milk", "Dairy", "use_first", "Global", "🥛"),
+    "oat milk": IngredientDef("Oat Milk", "Dairy", "use_first", "Global", "🥛"),
+    "almond milk": IngredientDef("Almond Milk", "Dairy", "use_first", "Global", "🥛"),
     "butter": IngredientDef("Butter", "Dairy", "use_first", "Global", "🧈"),
     "ghee": IngredientDef("Ghee", "Dairy", "fresh_finds", "Indian", "🧈"),
     "paneer": IngredientDef("Paneer", "Dairy", "use_first", "Indian", "🧀"),
@@ -98,7 +103,7 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "cotija": IngredientDef("Cotija Cheese", "Dairy", "use_first", "Latin American", "🧀"),
     "cream": IngredientDef("Heavy Cream", "Dairy", "use_first", "Global", "🥛"),
     "sour cream": IngredientDef("Sour Cream", "Dairy", "use_first", "Latin American", "🥣"),
-    "coconut milk": IngredientDef("Coconut Milk", "Dairy", "fresh_finds", "East Asian", "🥥"),
+    "coconut milk": IngredientDef("Coconut Milk", "Condiment", "fresh_finds", "East Asian", "🥥"),
     "tofu": IngredientDef("Tofu", "Protein", "use_first", "East Asian", "🧈"),
     "tempeh": IngredientDef("Tempeh", "Protein", "use_first", "East Asian", "🧈"),
 
@@ -137,11 +142,13 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "pita": IngredientDef("Pita Bread", "Bakery", "use_first", "Middle Eastern", "🫓"),
     "tortilla": IngredientDef("Tortilla", "Bakery", "fresh_finds", "Latin American", "🫓"),
     "pav": IngredientDef("Pav Bread", "Bakery", "use_first", "Indian", "🍞"),
+    "breadcrumbs": IngredientDef("Breadcrumbs", "Bakery", "fresh_finds", "Global", "🍞"),
     "rice": IngredientDef("Rice", "Grain", "fresh_finds", "Global", "🍚"),
     "basmati rice": IngredientDef("Basmati Rice", "Grain", "fresh_finds", "Indian", "🍚"),
     "jasmine rice": IngredientDef("Jasmine Rice", "Grain", "fresh_finds", "East Asian", "🍚"),
     "arborio rice": IngredientDef("Arborio Rice", "Grain", "fresh_finds", "Mediterranean", "🍚"),
     "poha": IngredientDef("Poha", "Grain", "fresh_finds", "Indian", "🍚"),
+    "rice paper": IngredientDef("Rice Paper", "Grain", "fresh_finds", "East Asian", "🫓"),
     "pasta": IngredientDef("Pasta", "Grain", "fresh_finds", "Mediterranean", "🍝"),
     "spaghetti": IngredientDef("Spaghetti", "Grain", "fresh_finds", "Mediterranean", "🍝"),
     "penne": IngredientDef("Penne", "Grain", "fresh_finds", "Mediterranean", "🍝"),
@@ -158,7 +165,7 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "semolina": IngredientDef("Semolina (Sooji)", "Grain", "fresh_finds", "Indian", "🌾"),
     "cornstarch": IngredientDef("Cornstarch", "Grain", "fresh_finds", "Global", "🌾"),
 
-    # ── Legumes, Pulses & Beans ──
+    # ── Legumes, Pulses, Nuts & Beans ──
     "lentils": IngredientDef("Lentils", "Legume", "fresh_finds", "Global", "🫘"),
     "toor dal": IngredientDef("Toor Dal", "Legume", "fresh_finds", "Indian", "🫘"),
     "moong dal": IngredientDef("Moong Dal", "Legume", "fresh_finds", "Indian", "🫘"),
@@ -168,6 +175,8 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "kidney beans": IngredientDef("Kidney Beans (Rajma)", "Legume", "fresh_finds", "Indian", "🫘"),
     "black beans": IngredientDef("Black Beans", "Legume", "fresh_finds", "Latin American", "🫘"),
     "cannellini beans": IngredientDef("Cannellini Beans", "Legume", "fresh_finds", "Mediterranean", "🫘"),
+    "peanuts": IngredientDef("Peanuts", "Legume", "fresh_finds", "Global", "🥜"),
+    "peanut butter": IngredientDef("Peanut Butter", "Condiment", "fresh_finds", "Global", "🥜"),
 
     # ── Sauces, Condiments & Pantry Basics ──
     "olive oil": IngredientDef("Olive Oil", "Condiment", "fresh_finds", "Mediterranean", "🫒"),
@@ -175,12 +184,14 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "sesame oil": IngredientDef("Sesame Oil", "Condiment", "fresh_finds", "East Asian", "🫒"),
     "mustard oil": IngredientDef("Mustard Oil", "Condiment", "fresh_finds", "Indian", "🫒"),
     "soy sauce": IngredientDef("Soy Sauce", "Condiment", "fresh_finds", "East Asian", "🥫"),
+    "tamari": IngredientDef("Tamari", "Condiment", "fresh_finds", "East Asian", "🥫"),
     "fish sauce": IngredientDef("Fish Sauce", "Condiment", "fresh_finds", "East Asian", "🥫"),
     "oyster sauce": IngredientDef("Oyster Sauce", "Condiment", "fresh_finds", "East Asian", "🥫"),
     "hoisin sauce": IngredientDef("Hoisin Sauce", "Condiment", "fresh_finds", "East Asian", "🥫"),
     "sriracha": IngredientDef("Sriracha", "Condiment", "fresh_finds", "East Asian", "🌶️"),
     "gochujang": IngredientDef("Gochujang", "Condiment", "fresh_finds", "East Asian", "🥫"),
     "miso paste": IngredientDef("Miso Paste", "Condiment", "fresh_finds", "East Asian", "🥣"),
+    "mirin": IngredientDef("Mirin", "Condiment", "fresh_finds", "East Asian", "🍾"),
     "tahini": IngredientDef("Tahini", "Condiment", "fresh_finds", "Middle Eastern", "🥫"),
     "pesto": IngredientDef("Pesto", "Condiment", "use_first", "Mediterranean", "🥫"),
     "tomato sauce": IngredientDef("Tomato Sauce", "Condiment", "fresh_finds", "Global", "🥫"),
@@ -191,6 +202,7 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "rice vinegar": IngredientDef("Rice Vinegar", "Condiment", "fresh_finds", "East Asian", "🍾"),
     "honey": IngredientDef("Honey", "Condiment", "fresh_finds", "Global", "🍯"),
     "maple syrup": IngredientDef("Maple Syrup", "Condiment", "fresh_finds", "Global", "🍯"),
+    "sugar": IngredientDef("Sugar", "Condiment", "fresh_finds", "Global", "🍬"),
     "olives": IngredientDef("Olives", "Condiment", "fresh_finds", "Mediterranean", "🫒"),
 
     # ── Spices & Seasonings ──
@@ -210,6 +222,9 @@ CANONICAL_DEFINITIONS: Dict[str, IngredientDef] = {
     "paprika": IngredientDef("Paprika", "Spice", "fresh_finds", "European", "🌶️"),
     "zaatar": IngredientDef("Za'atar", "Spice", "fresh_finds", "Middle Eastern", "🌿"),
     "sumac": IngredientDef("Sumac", "Spice", "fresh_finds", "Middle Eastern", "🧂"),
+    "bay leaf": IngredientDef("Bay Leaf", "Spice", "fresh_finds", "Global", "🌿"),
+    "sesame seeds": IngredientDef("Sesame Seeds", "Spice", "fresh_finds", "East Asian", "🧂"),
+    "gochugaru": IngredientDef("Gochugaru", "Spice", "fresh_finds", "East Asian", "🌶️"),
 }
 
 
@@ -227,8 +242,8 @@ WORLD_ALIASES: Dict[str, str] = {
     "kadi patta": "curry leaves", "curry leaves": "curry leaves", "karivepaku": "curry leaves", "curry leaf": "curry leaves",
     "pudina": "mint", "mint leaves": "mint", "fresh mint": "mint",
     "hari mirch": "green chili", "green chilies": "green chili", "green chillies": "green chili", "chili": "green chili", "chillies": "green chili", "mirchi": "green chili",
-    "lal mirch": "red chili", "red chilies": "red chili", "chili flakes": "red chili", "kashmiri mirch": "red chili",
-    "shimla mirch": "bell pepper", "capsicum": "bell pepper", "green capsicum": "bell pepper", "red capsicum": "bell pepper",
+    "lal mirch": "red chili", "red chilies": "red chili", "chili flakes": "red chili", "chili powder": "red chili", "kashmiri mirch": "red chili",
+    "shimla mirch": "bell pepper", "capsicum": "bell pepper", "green capsicum": "bell pepper", "red capsicum": "bell pepper", "red pepper": "bell pepper", "bell peppers": "bell pepper",
     "gajar": "carrot", "carrots": "carrot",
     "gobi": "cauliflower", "gobhi": "cauliflower", "phool gobi": "cauliflower",
     "bandh gobi": "cabbage", "patta gobi": "cabbage",
@@ -239,75 +254,159 @@ WORLD_ALIASES: Dict[str, str] = {
     "karela": "bitter gourd",
     "mooli": "radish", "white radish": "radish",
     "paneer": "paneer", "cottage cheese": "paneer", "indian cottage cheese": "paneer",
-    "dahi": "yogurt", "curd": "yogurt", "hung curd": "yogurt", "greek yogurt": "yogurt",
+    "dahi": "yogurt", "curd": "yogurt", "hung curd": "yogurt", "greek yogurt": "yogurt", "plain yogurt": "yogurt",
     "makkhan": "butter", "makhan": "butter", "white butter": "butter", "salted butter": "butter", "unsalted butter": "butter",
     "asli ghee": "ghee", "desi ghee": "ghee", "clarified butter": "ghee",
-    "malai": "cream", "fresh cream": "cream",
-    "atta": "wheat flour", "gehun ka atta": "wheat flour", "chapati flour": "wheat flour",
-    "maida": "all purpose flour", "flour": "all purpose flour", "white flour": "all purpose flour",
+    "malai": "cream", "fresh cream": "cream", "heavy cream": "cream",
+    "atta": "wheat flour", "gehun ka atta": "wheat flour", "chapati flour": "wheat flour", "whole wheat flour": "wheat flour",
+    "maida": "all purpose flour", "flour": "all purpose flour", "white flour": "all purpose flour", "all-purpose flour": "all purpose flour",
     "besan": "besan", "gram flour": "besan", "chickpea flour": "besan",
-    "sooji": "semolina", "suji": "semolina", "rava": "semolina",
-    "chawal": "rice", "basmati": "basmati rice", "boiled rice": "rice",
+    "sooji": "semolina", "suji": "semolina", "rava": "semolina", "semolina sooji": "semolina",
+    "chawal": "rice", "basmati": "basmati rice", "boiled rice": "rice", "white rice": "rice", "cooked rice": "rice",
     "poha": "poha", "aval": "poha", "flattened rice": "poha", "beaten rice": "poha",
     "dal": "lentils", "yellow dal": "lentils", "toor": "toor dal", "tuvar dal": "toor dal", "arhar dal": "toor dal",
     "moong": "moong dal", "mung dal": "moong dal", "yellow moong": "moong dal",
     "masoor": "masoor dal", "red lentils": "masoor dal",
     "urad": "urad dal", "black gram": "urad dal",
     "chole": "chickpeas", "chana": "chickpeas", "kabuli chana": "chickpeas", "garbanzo": "chickpeas", "garbanzo beans": "chickpeas",
-    "rajma": "kidney beans", "red kidney beans": "kidney beans",
+    "rajma": "kidney beans", "red kidney beans": "kidney beans", "kidney beans rajma": "kidney beans",
     "nutrela": "soya chunks", "mealmaker": "soya chunks", "soy chunks": "soya chunks",
     "jeera": "cumin seeds", "cumin": "cumin seeds", "zeera": "cumin seeds",
     "rai": "mustard seeds", "sarson": "mustard seeds", "mustard seed": "mustard seeds",
     "haldi": "turmeric", "turmeric powder": "turmeric",
     "kasuri methi": "kasuri methi", "kasoori methi": "kasuri methi", "fenugreek leaves": "kasuri methi",
     "methi": "kasuri methi", "fresh methi": "kasuri methi",
-    "hing": "hing", "asafoetida": "hing",
+    "hing": "hing", "asafoetida": "hing", "hing asafoetida": "hing",
     "amchur": "chaat masala", "aamchur": "chaat masala", "dry mango powder": "chaat masala",
     "elaichi": "cardamom", "green cardamom": "cardamom",
     "dalchini": "cinnamon", "cinnamon stick": "cinnamon",
     "laung": "cloves", "lavang": "cloves",
 
     # ── East & Southeast Asian Staples ──
-    "spring onion": "scallion", "green onion": "scallion", "spring onions": "scallion", "green onions": "scallion",
+    "spring onion": "scallion", "green onion": "scallion", "spring onions": "scallion", "green onions": "scallion", "scallions": "scallion",
     "pak choi": "bok choy", "bokchoi": "bok choy", "chinese cabbage": "napa cabbage",
-    "shiitake": "mushroom", "shiitake mushrooms": "mushroom", "button mushrooms": "mushroom", "cremini": "mushroom", "portobello": "mushroom",
+    "shiitake": "mushroom", "shiitake mushrooms": "mushroom", "button mushrooms": "mushroom", "cremini": "mushroom", "portobello": "mushroom", "mushrooms": "mushroom",
     "sprouts": "bean sprouts", "soya bean sprouts": "bean sprouts",
-    "soya sauce": "soy sauce", "dark soy sauce": "soy sauce", "light soy sauce": "soy sauce", "tamari": "soy sauce",
+    "soya sauce": "soy sauce", "dark soy sauce": "soy sauce", "light soy sauce": "soy sauce",
     "chili oil": "sesame oil", "toasted sesame oil": "sesame oil",
     "nam pla": "fish sauce", "thai fish sauce": "fish sauce",
     "korean chili paste": "gochujang", "chili paste": "sriracha",
     "miso": "miso paste", "white miso": "miso paste", "red miso": "miso paste",
     "rice noodles": "rice vermicelli", "vermicelli": "rice vermicelli", "glass noodles": "rice vermicelli", "chow mein": "noodles",
+    "ramen noodles": "ramen", "udon noodles": "udon",
     "coconut cream": "coconut milk",
+    "daikon radish": "daikon",
 
     # ── Mediterranean & Middle Eastern Staples ──
     "zucchini": "zucchini", "courgette": "zucchini",
     "kalamata": "olives", "black olives": "olives", "green olives": "olives",
-    "feta": "feta", "greek feta": "feta",
+    "feta": "feta", "greek feta": "feta", "feta cheese": "feta",
     "parmigiano": "parmesan", "parmigiano reggiano": "parmesan",
     "evoo": "olive oil", "extra virgin olive oil": "olive oil",
     "sun dried tomatoes": "tomato", "sundried tomatoes": "tomato",
     "rocket leaves": "spinach", "arugula": "spinach",
+    "pita bread": "pita", "za'atar": "zaatar",
 
     # ── Latin American & Mexican Staples ──
-    "jalapenos": "jalapeno", "jalapeño pepper": "jalapeno",
+    "jalapenos": "jalapeno", "jalapeño": "jalapeno", "jalapeño pepper": "jalapeno",
+    "poblano pepper": "poblano", "serrano pepper": "serrano",
     "guacamole": "avocado", "hass avocado": "avocado",
-    "sweetcorn": "corn", "corn kernels": "corn", "canned corn": "corn",
-    "flour tortilla": "tortilla", "corn tortilla": "tortilla", "taco shells": "tortilla",
-    "frijoles": "black beans",
+    "sweetcorn": "corn", "sweet corn": "corn", "corn kernels": "corn", "canned corn": "corn",
+    "flour tortilla": "tortilla", "corn tortilla": "tortilla", "corn tortillas": "tortilla", "taco shells": "tortilla", "tortillas": "tortilla",
+    "frijoles": "black beans", "cotija cheese": "cotija",
 
     # ── European, Continental & American Basics ──
     "eggs": "egg", "whole eggs": "egg", "egg whites": "egg",
-    "whole milk": "milk", "skimmed milk": "milk", "dairy milk": "milk", "oat milk": "milk", "almond milk": "milk",
+    "whole milk": "milk", "skimmed milk": "milk", "dairy milk": "milk",
     "sliced bread": "bread", "white bread": "bread", "brown bread": "bread", "toast": "bread",
+    "sourdough bread": "sourdough", "pav bread": "pav",
     "chicken breast fillet": "chicken breast", "boneless chicken": "chicken", "chicken pieces": "chicken",
+    "fish fillet": "fish", "white fish": "fish", "prawns": "prawn",
     "ground meat": "ground beef", "mince": "ground beef", "minced meat": "ground beef",
     "penne pasta": "penne", "spaghetti pasta": "spaghetti", "macaroni": "pasta", "fusilli": "pasta",
     "cheddar cheese": "cheddar", "shredded cheese": "cheese", "melted cheese": "cheese",
+    "dijon mustard": "mustard", "oil": "cooking oil", "vegetable oil": "cooking oil",
 }
 
 
-# ─── 3. Fallback Emoji Heuristic Lookup ───────────────────────────────────────
+# ─── 3. Safe Culinary Taxonomy / Parent-Child Match Graph ────────────────────
+# Prevents naive substring bugs (e.g. egg != eggplant, milk != coconut milk,
+# rice != rice vinegar/rice paper, corn != cornstarch, peas != chickpeas).
+
+CULINARY_EQUIVALENCE_GROUPS: Dict[str, Set[str]] = {
+    "chicken": {"chicken", "chicken breast", "chicken thigh", "ground chicken"},
+    "chicken breast": {"chicken", "chicken breast"},
+    "chicken thigh": {"chicken", "chicken thigh"},
+    "ground chicken": {"chicken", "ground chicken"},
+    "beef": {"beef", "ground beef", "steak"},
+    "ground beef": {"beef", "ground beef"},
+    "steak": {"beef", "steak"},
+    "lamb": {"lamb", "mutton"},
+    "mutton": {"lamb", "mutton"},
+    "shrimp": {"shrimp", "prawn"},
+    "prawn": {"shrimp", "prawn"},
+    "fish": {"fish", "cod", "salmon"},
+    "cod": {"fish", "cod"},
+    "cheese": {"cheese", "cheddar", "mozzarella", "feta", "parmesan", "cotija"},
+    "cheddar": {"cheese", "cheddar"},
+    "mozzarella": {"cheese", "mozzarella"},
+    "feta": {"cheese", "feta", "cotija"},
+    "cotija": {"cheese", "cotija", "feta"},
+    "parmesan": {"cheese", "parmesan"},
+    "rice": {"rice", "basmati rice", "jasmine rice", "arborio rice"},
+    "basmati rice": {"rice", "basmati rice"},
+    "jasmine rice": {"rice", "jasmine rice"},
+    "arborio rice": {"rice", "arborio rice"},
+    "pasta": {"pasta", "spaghetti", "penne"},
+    "spaghetti": {"pasta", "spaghetti"},
+    "penne": {"pasta", "penne"},
+    "noodles": {"noodles", "ramen", "udon"},
+    "ramen": {"noodles", "ramen"},
+    "udon": {"noodles", "udon"},
+    "bread": {"bread", "sourdough", "baguette", "pav"},
+    "sourdough": {"bread", "sourdough"},
+    "baguette": {"bread", "baguette"},
+    "pav": {"bread", "pav"},
+    "lentils": {"lentils", "toor dal", "moong dal", "masoor dal", "urad dal"},
+    "toor dal": {"lentils", "toor dal"},
+    "moong dal": {"lentils", "moong dal"},
+    "masoor dal": {"lentils", "masoor dal"},
+    "urad dal": {"lentils", "urad dal"},
+    "cooking oil": {"cooking oil", "olive oil"},
+    "olive oil": {"olive oil", "cooking oil"},
+    "basil": {"basil", "thai basil"},
+    "thai basil": {"basil", "thai basil"},
+    "soy sauce": {"soy sauce", "tamari"},
+    "tamari": {"tamari", "soy sauce"},
+    "lemon": {"lemon", "lime"},
+    "lime": {"lime", "lemon"},
+}
+
+
+# ─── 4. Culinary Salience Role Classification ────────────────────────────────
+
+STAPLE_KEYS: Set[str] = {
+    "salt", "black pepper", "water", "cooking oil", "olive oil", "sesame oil",
+    "mustard oil", "turmeric", "cumin seeds", "mustard seeds", "garam masala",
+    "kasuri methi", "hing", "chaat masala", "sambar powder", "cardamom",
+    "cinnamon", "cloves", "paprika", "zaatar", "sumac", "bay leaf",
+    "sesame seeds", "gochugaru", "cornstarch", "sugar", "rice vinegar",
+    "balsamic vinegar", "soy sauce", "tamari", "fish sauce", "mirin",
+    "oregano", "thyme", "rosemary",
+}
+
+SECONDARY_KEYS: Set[str] = {
+    "onion", "garlic", "ginger", "scallion", "lemon", "lime", "coriander",
+    "curry leaves", "mint", "basil", "thai basil", "parsley", "dill",
+    "green chili", "red chili", "jalapeno", "serrano", "butter", "ghee",
+    "honey", "maple syrup", "sriracha", "mustard", "mayonnaise", "olives",
+    "tomato paste", "hoisin sauce", "oyster sauce", "gochujang", "miso paste",
+    "tahini", "pesto", "tomato sauce", "milk", "cream", "sour cream",
+    "coconut milk", "yogurt", "lemongrass", "galangal", "celery",
+}
+
+
+# ─── 5. Fallback Emoji Heuristic Lookup ───────────────────────────────────────
 
 EMOJI_KEYWORD_RULES = [
     ("egg", "🥚"), ("milk", "🥛"), ("cheese", "🧀"), ("paneer", "🧀"),
@@ -341,14 +440,7 @@ def get_emoji_for_ingredient(name: str) -> str:
 
 
 def parse_quantity_and_name(raw_text: str) -> Tuple[str, str]:
-    """Parse out complex quantities, fractions, and units from ingredient strings.
-
-    Examples:
-        '3 eggs' -> ('3', 'eggs')
-        '200g paneer' -> ('200g', 'paneer')
-        '½ loaf bread' -> ('½ loaf', 'bread')
-        '4 cloves garlic' -> ('4 cloves', 'garlic')
-    """
+    """Parse out complex quantities, fractions, and units from ingredient strings."""
     text = raw_text.strip()
     qty_pattern = r'^((?:[½¼¾⅓⅔⅛]|\d+(?:[./]\d+)?)\s*(?:g|kg|ml|l|cloves?|slices?|bunch|cups?|tbsp|tsp|loaf|can|pcs?|pieces?|pinch)?)\s+(?:of\s+)?(.+)$'
     match = re.match(qty_pattern, text, re.IGNORECASE)
@@ -359,45 +451,67 @@ def parse_quantity_and_name(raw_text: str) -> Tuple[str, str]:
     return "1", text
 
 
-def lookup_ingredient_def(raw_name: str) -> IngredientDef:
-    """Normalize user input to canonical world ingredient definition with full metadata."""
+@lru_cache(maxsize=4096)
+def canonical_ingredient_key(raw_name: str) -> str:
+    """Return canonical lowercase dictionary key for an ingredient string."""
     cleaned = raw_name.strip().lower()
-    cleaned = re.sub(r'[^\w\s-]', '', cleaned).strip()
+    cleaned = re.sub(r"[^\w\s'-]", " ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+
+    if not cleaned:
+        return ""
 
     # 1. Direct match in World Aliases
     if cleaned in WORLD_ALIASES:
-        canonical_key = WORLD_ALIASES[cleaned]
-        if canonical_key in CANONICAL_DEFINITIONS:
-            return CANONICAL_DEFINITIONS[canonical_key]
+        return WORLD_ALIASES[cleaned]
 
     # 2. Direct match in Canonical Definitions
     if cleaned in CANONICAL_DEFINITIONS:
-        return CANONICAL_DEFINITIONS[cleaned]
+        return cleaned
 
-    # 3. Plural stripping
+    # 3. Also test without punctuation/apostrophes
+    no_punct = re.sub(r"[^\w\s]", "", cleaned).strip()
+    if no_punct in WORLD_ALIASES:
+        return WORLD_ALIASES[no_punct]
+    if no_punct in CANONICAL_DEFINITIONS:
+        return no_punct
+
+    # 4. Plural stripping
     for suffix in ("es", "s"):
-        if cleaned.endswith(suffix):
-            stem = cleaned[:-len(suffix)]
+        if no_punct.endswith(suffix) and len(no_punct) > len(suffix) + 2:
+            stem = no_punct[:-len(suffix)]
             if stem in WORLD_ALIASES:
-                key = WORLD_ALIASES[stem]
-                if key in CANONICAL_DEFINITIONS:
-                    return CANONICAL_DEFINITIONS[key]
+                return WORLD_ALIASES[stem]
             if stem in CANONICAL_DEFINITIONS:
-                return CANONICAL_DEFINITIONS[stem]
+                return stem
 
+    # 5. Match against canonical display names (e.g. "Feta Cheese" -> "feta")
+    for k, defn in CANONICAL_DEFINITIONS.items():
+        if defn.canonical.lower() == cleaned or re.sub(r"[^\w\s]", "", defn.canonical.lower()) == no_punct:
+            return k
 
-    # 4. Fuzzy match against all known world alias keys
-    matches = difflib.get_close_matches(cleaned, WORLD_ALIASES.keys(), n=1, cutoff=0.83)
+    # 6. High-confidence fuzzy match against aliases and canonical keys
+    all_keys = list(WORLD_ALIASES.keys()) + list(CANONICAL_DEFINITIONS.keys())
+    matches = difflib.get_close_matches(no_punct, all_keys, n=1, cutoff=0.86)
     if matches:
-        key = WORLD_ALIASES[matches[0]]
-        if key in CANONICAL_DEFINITIONS:
-            return CANONICAL_DEFINITIONS[key]
+        m = matches[0]
+        return WORLD_ALIASES.get(m, m)
 
-    # 5. Smart fallback for novel/unseen ingredients
-    title_name = cleaned.title()
+    return no_punct
+
+
+@lru_cache(maxsize=4096)
+def lookup_ingredient_def(raw_name: str) -> IngredientDef:
+    """Normalize user input to canonical world ingredient definition with full metadata."""
+    key = canonical_ingredient_key(raw_name)
+    if key in CANONICAL_DEFINITIONS:
+        return CANONICAL_DEFINITIONS[key]
+
+    # Smart fallback for novel/unseen ingredients
+    cleaned = re.sub(r"[^\w\s-]", "", raw_name.strip().lower()).strip()
+    title_name = cleaned.title() if cleaned else raw_name.strip().title()
     emoji = get_emoji_for_ingredient(title_name)
-    
-    # Infer shelf perishability based on food keywords
+
     perishable_clues = ["fresh", "milk", "fish", "meat", "green", "leaves", "cheese", "cream", "berry", "bread"]
     is_perishable = any(c in cleaned for c in perishable_clues)
     shelf = "use_first" if is_perishable else "fresh_finds"
@@ -414,3 +528,60 @@ def lookup_ingredient_def(raw_name: str) -> IngredientDef:
 def normalize_ingredient_name(raw_name: str) -> str:
     """Return clean canonical name for any ingredient in the world."""
     return lookup_ingredient_def(raw_name).canonical
+
+
+def get_ingredient_role(raw_name: str) -> str:
+    """Classify ingredient culinary role: 'anchor', 'secondary', or 'staple'."""
+    key = canonical_ingredient_key(raw_name)
+    if key in STAPLE_KEYS:
+        return "staple"
+    if key in SECONDARY_KEYS:
+        return "secondary"
+    defn = CANONICAL_DEFINITIONS.get(key)
+    if defn:
+        if defn.category == "Spice":
+            return "staple"
+        if defn.category == "Condiment":
+            return "secondary"
+    return "anchor"
+
+
+def get_ingredient_match_strength(pantry_key: str, recipe_key: str) -> float:
+    """Return match strength in [0.0, 1.0] between two canonical ingredient keys.
+
+    - 1.0: exact canonical match (e.g. tomato == tomato)
+    - 0.85: safe culinary taxonomy match (e.g. chicken <-> chicken breast, cheese <-> cheddar)
+    - 0.0: no match (strictly prevents false positives like egg/eggplant or milk/coconut milk)
+    """
+    if not pantry_key or not recipe_key:
+        return 0.0
+    if pantry_key == recipe_key:
+        return 1.0
+    equiv = CULINARY_EQUIVALENCE_GROUPS.get(pantry_key)
+    if equiv and recipe_key in equiv:
+        return 0.85
+    return 0.0
+
+
+def expand_pantry_search_terms(raw_terms: List[str]) -> List[str]:
+    """Expand raw/normalized pantry terms into FTS-friendly canonical + display tokens."""
+    expanded: List[str] = []
+    seen: Set[str] = set()
+    for term in raw_terms:
+        key = canonical_ingredient_key(term)
+        candidates = [term.strip()]
+        if key:
+            candidates.append(key)
+            if key in CANONICAL_DEFINITIONS:
+                candidates.append(CANONICAL_DEFINITIONS[key].canonical)
+            # Include culinary equivalents (e.g. chicken -> chicken breast, cheese -> cheddar/mozzarella)
+            for eq in CULINARY_EQUIVALENCE_GROUPS.get(key, set()):
+                candidates.append(eq)
+                if eq in CANONICAL_DEFINITIONS:
+                    candidates.append(CANONICAL_DEFINITIONS[eq].canonical)
+        for c in candidates:
+            cl = c.strip().lower()
+            if cl and len(cl) > 1 and cl not in seen:
+                seen.add(cl)
+                expanded.append(c.strip())
+    return expanded

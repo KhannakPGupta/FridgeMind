@@ -56,6 +56,10 @@ export interface NutritionSummary {
   carbs_g: number
   fat_g: number
   fiber_g?: number
+  total_calories?: number
+  total_protein_g?: number
+  total_carbs_g?: number
+  total_fat_g?: number
   servings: number
   basis: string
   assumptions: string
@@ -171,11 +175,11 @@ export async function getRecipeRecommendations(
 
     if (res.ok) {
       const data = await res.json()
-      if (Array.isArray(data.recipes) && data.recipes.length > 0) {
+      if (Array.isArray(data.recipes)) {
         return {
           recipes: data.recipes,
           theme: data.selected_theme || theme,
-          source: data.source || 'backend',
+          source: data.source || 'ml_ranker',
         }
       }
     }
@@ -201,6 +205,33 @@ export async function getRecipeNutrition(recipeId: number, servings: number = 2)
     }
   } catch (err) {
     console.warn('[FridgeMind API] Nutrition endpoint unreachable:', err)
+  }
+  return null
+}
+
+/**
+ * Calculate live USDA nutrition for current (including swapped) recipe ingredients.
+ */
+export async function calculateRecipeNutrition(
+  ingredients: RecipeIngredient[],
+  servings: number = 2,
+  baseServings: number = 2
+): Promise<NutritionSummary | null> {
+  try {
+    const res = await fetch(`${API_BASE}/recipes/nutrition/calculate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ingredients,
+        servings,
+        base_servings: baseServings,
+      }),
+    })
+    if (res.ok) {
+      return await res.json()
+    }
+  } catch (err) {
+    console.warn('[FridgeMind API] Custom nutrition endpoint unreachable:', err)
   }
   return null
 }
@@ -233,6 +264,31 @@ export async function checkApiHealth(): Promise<{ status: string; version: strin
     // Backend offline or unreachable
   }
   return null
+}
+
+/**
+ * Log real user interaction (view, save, swap, cook_complete, skip) for online ML ranker learning.
+ */
+export async function logRecipeFeedback(
+  recipeId: number,
+  action: 'view' | 'save' | 'cook_complete' | 'swap' | 'skip',
+  pantry: Ingredient[],
+  preferences: Preferences
+): Promise<void> {
+  try {
+    await fetch(`${API_BASE}/recipes/feedback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        recipe_id: recipeId,
+        action,
+        pantry: pantry.map(i => i.name),
+        preferences,
+      }),
+    })
+  } catch {
+    // Non-blocking telemetry fallback
+  }
 }
 
 /**

@@ -4,9 +4,12 @@ from typing import List, Dict, Any, Optional, Tuple
 from backend.app.data.database import (
     get_all_recipes,
     get_recipe_by_id,
+    get_recipes_by_ids,
     search_candidate_recipes_fts,
 )
+from backend.app.ml.features import pantry_items_to_keys
 from backend.app.ml.hard_filters import filter_recipes_by_diet
+from backend.app.ml.model_store import get_ml_pipeline
 from backend.app.ml.ranking import rank_recipes
 from backend.app.ml.substitutions import (
     find_substitutions_for_recipe,
@@ -23,67 +26,88 @@ from backend.app.schemas.recipes import (
 from backend.app.core.logging import logger
 
 
+def _dedupe_by_name(recipes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    seen = set()
+    out = []
+    for r in recipes:
+        key = r.get("name", "").strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
+
 async def get_recipe_recommendations(
     pantry: List[IngredientItem],
     preferences: PreferencesInput,
     theme: str = "cozy",
     surprise: bool = False,
 ) -> RecommendResponse:
-    """Retrieve, filter, rank, and adapt recipes based on user pantry and vibe."""
-    # 1. Sub-millisecond candidate retrieval via SQLite FTS5 index
+    """Two-stage ML retrieval (FTS5 + Sparse TF-IDF + 64-d Embeddings) and LightGBM LambdaRank re-ranking."""
+    pipeline = get_ml_pipeline()
     pantry_terms = [i.name for i in pantry] if pantry else []
+
+    # 1. Stage 1 Fast Multi-Index Retrieval over 4,600+ real recipes (< 5ms, no full-table scan!)
     if pantry_terms:
-        candidates = search_candidate_recipes_fts(pantry_terms, limit=80)
+        fts_candidates = search_candidate_recipes_fts(pantry_terms, limit=120)
+        pantry_keys, _ = pantry_items_to_keys(pantry, emb_model=pipeline.emb_model)
+        vec_ids = pipeline.retrieve_top_recipe_ids(pantry_keys, top_k_sparse=90, top_k_dense=50)
+        vec_candidates = get_recipes_by_ids(vec_ids)
+        candidates = _dedupe_by_name(vec_candidates + fts_candidates)
     else:
-        candidates = get_all_recipes()
+        candidates = search_candidate_recipes_fts([], limit=80)[:80]
 
-    # 2. Apply dietary & allergy hard filters first
+    # 2. Strict dietary & allergy hard filtering (NEVER silently serve allergens!)
     filtered_candidates = filter_recipes_by_diet(candidates, preferences.diets)
-    if not filtered_candidates:
-        logger.warning("No recipes matched strict dietary filters %s. Using all candidates with warning.", preferences.diets)
-        filtered_candidates = candidates
+    if not filtered_candidates and preferences.diets:
+        # Broaden search across full SQLite catalog to locate compliant recipes safely
+        all_catalog = get_all_recipes()
+        filtered_candidates = filter_recipes_by_diet(all_catalog, preferences.diets)[:200]
 
-    # 3. Dynamic LLM multi-cuisine recipe synthesis
+    # 3. Optional dynamic LLM multi-cuisine recipe synthesis (if Gemini API key is configured)
     ai_recipes = []
     if not surprise and pantry:
         ai_recipes = await generate_dynamic_recipes(pantry, preferences, theme, count=2)
+        if ai_recipes and preferences.diets:
+            ai_recipes = filter_recipes_by_diet(ai_recipes, preferences.diets)
         for ar in ai_recipes:
             filtered_candidates.insert(0, ar)
 
-    # In-memory candidate deduplication by name
-    seen_cand_names = set()
-    deduped_candidates = []
-    for cand in filtered_candidates:
-        cand_name = cand.get("name", "").strip().lower()
-        if cand_name and cand_name not in seen_cand_names:
-            seen_cand_names.add(cand_name)
-            deduped_candidates.append(cand)
-    filtered_candidates = deduped_candidates
+    filtered_candidates = _dedupe_by_name(filtered_candidates)
 
-    # 4. Hybrid ML Ranking (0.45 coverage + 0.25 taste + 0.20 effort + 0.10 practicality)
+    if not filtered_candidates:
+        logger.warning("No catalog recipes satisfy strict dietary filters: %s", preferences.diets)
+        return RecommendResponse(
+            recipes=[],
+            total_found=0,
+            selected_theme=theme,
+            source="dietary_no_match",
+        )
+
+    # 4. Stage 2 Trained LightGBM LambdaRank Scoring
     ranked = rank_recipes(filtered_candidates, pantry, preferences, theme)
+    ranked = _dedupe_by_name(ranked)
 
-    # Defensive deduplication of ranked results
-    seen_ranked_names = set()
-    deduped_ranked = []
-    for r in ranked:
-        r_name = r.get("name", "").strip().lower()
-        if r_name and r_name not in seen_ranked_names:
-            seen_ranked_names.add(r_name)
-            deduped_ranked.append(r)
-    ranked = deduped_ranked
+    # Filter out 0-match noise whenever relevant matches exist
+    if pantry_terms:
+        relevant = [r for r in ranked if r.get("matched_count", 0) > 0 or r.get("match", 0) > 0]
+        if relevant:
+            ranked = relevant[:30]
+        else:
+            ranked = ranked[:12]
+    else:
+        ranked = ranked[:30]
 
-    # 5. Handle Temperature-Controlled Surprise Mode
+    # 5. Temperature-Controlled Surprise Mode
     selected_theme = theme
-    source = "hybrid" if ai_recipes else "catalog"
+    source = "ml_hybrid" if ai_recipes else "ml_lambdarank"
 
     if surprise:
         source = "surprise_sampler"
         themes = ["cozy", "spicy", "fresh", "chef"]
         selected_theme = random.choice(themes)
 
-        # Softmax temperature sampling over top candidates (temperature T = 0.7)
-        top_pool = ranked[:min(8, len(ranked))]
+        top_pool = ranked[: min(8, len(ranked))]
         if top_pool:
             scores = [r.get("composite_score", 0.5) for r in top_pool]
             exp_scores = [math.exp(s / 0.7) for s in scores]
@@ -91,19 +115,22 @@ async def get_recipe_recommendations(
             weights = [e / sum_exp for e in exp_scores]
 
             chosen = random.choices(top_pool, weights=weights, k=1)[0]
-            # Prioritize chosen surprise recipe at top of list
-            ranked = [chosen] + [r for r in ranked if r["id"] != chosen["id"] and r.get("name", "").strip().lower() != chosen.get("name", "").strip().lower()]
+            ranked = [chosen] + [
+                r
+                for r in ranked
+                if r["id"] != chosen["id"]
+                and r.get("name", "").strip().lower() != chosen.get("name", "").strip().lower()
+            ]
 
-    # 6. Enrich recipes with smart pantry substitutions
+    # 6. Enrich top results with smart curated + ML-discovered substitutions
     pantry_names = [i.name for i in pantry]
     for r in ranked:
         missing = r.get("missing_ingredients", [])
         if missing:
-            r["available_substitutions"] = find_substitutions_for_recipe(missing, pantry_names)
+            r["available_substitutions"] = find_substitutions_for_recipe(missing[:4], pantry_names)[:6]
         else:
             r["available_substitutions"] = []
 
-    # Convert to response objects
     recipe_responses = [RecipeResponse(**r) for r in ranked]
 
     return RecommendResponse(
@@ -123,12 +150,11 @@ def fetch_recipe_detail(recipe_id: int) -> Optional[RecipeResponse]:
     r.setdefault("missing_ingredients", [])
     r.setdefault("badges", [r.get("cuisine", "Global")])
 
-    # Find substitutions for any ingredients in the recipe
     ing_names = [
         ing.get("name") if isinstance(ing, dict) else getattr(ing, "name", "")
         for ing in r.get("ingredients", [])
     ]
-    r["available_substitutions"] = find_substitutions_for_recipe(ing_names)
+    r["available_substitutions"] = find_substitutions_for_recipe(ing_names[:6])[:8]
     return RecipeResponse(**r)
 
 
@@ -146,12 +172,10 @@ def apply_recipe_substitution(
     adapted_dict.setdefault("matched_ingredients", [])
     adapted_dict.setdefault("missing_ingredients", [])
 
-    # Refresh remaining substitutions
     all_ing = [
         ing.get("name") if isinstance(ing, dict) else getattr(ing, "name", "")
         for ing in adapted_dict.get("ingredients", [])
     ]
-    adapted_dict["available_substitutions"] = find_substitutions_for_recipe(all_ing)
+    adapted_dict["available_substitutions"] = find_substitutions_for_recipe(all_ing[:6])[:8]
 
     return RecipeResponse(**adapted_dict), option
-

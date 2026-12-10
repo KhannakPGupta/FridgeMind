@@ -1,21 +1,30 @@
-"""Transparent hybrid recipe ranking engine with perishability-aware scoring and explainable AI."""
+"""Trained LightGBM LambdaRank + Distributional Embedding Recipe Ranking Engine.
 
-import math
+Replaces hardcoded scoring heuristics with:
+- Corpus-learned IDF salience & 64-d SPPMI+SVD distributional embeddings (37k baskets)
+- 22-feature data-driven feature extraction
+- LightGBM LambdaRank trained via self-supervised leave-k-out + real user feedback
+- Platt-calibrated relevance probabilities for honest 0-99% match percentages
+"""
+
 from typing import List, Dict, Any, Set, Tuple, Optional
+import numpy as np
+
 from backend.app.schemas.recipes import PreferencesInput
 from backend.app.schemas.ingredients import IngredientItem
-
-
-WEIGHT_COVERAGE = 0.45
-WEIGHT_TASTE = 0.25
-WEIGHT_EFFORT = 0.20
-WEIGHT_PRACTICALITY = 0.10
-
-EFFORT_LEVELS = {"lazy": 1, "easy": 2, "chef": 3}
-LIGHT_GARNISHES = {
-    "salt", "black pepper", "turmeric", "water", "coriander leaves",
-    "basil leaves", "chili flakes", "cumin seeds", "oil", "cooking oil"
-}
+from backend.app.ml.embeddings import get_embedding_model
+from backend.app.ml.features import (
+    analyze_ingredient_match,
+    compute_taste_score,
+    compute_effort_score,
+    compute_time_fit_score,
+    compute_practicality_score,
+    extract_feature_vector,
+    pantry_items_to_keys,
+    parse_minutes,
+    resolve_canonical_token,
+)
+from backend.app.ml.model_store import get_ml_pipeline
 
 
 def calculate_detailed_coverage(
@@ -23,55 +32,18 @@ def calculate_detailed_coverage(
     pantry_names: Set[str],
     use_first_names: Optional[Set[str]] = None,
 ) -> Tuple[float, int, int, List[str], List[str], List[str]]:
-    """Calculate weighted coverage with perishability boost and ingredient lists.
-
-    Returns:
-        (coverage_ratio, matched_count, total_count, matched_names, missing_names, rescued_use_first)
-    """
-    if not recipe_ingredients:
-        return 0.0, 0, 0, [], [], []
-
-    use_first = use_first_names or set()
-    total_weight = 0.0
-    matched_weight = 0.0
-    matched_names: List[str] = []
-    missing_names: List[str] = []
-    rescued_use_first: List[str] = []
-
-    for item in recipe_ingredients:
-        raw_name = str(item.get("name", "")).strip()
-        ing_name = raw_name.lower()
-        is_light = any(g in ing_name for g in LIGHT_GARNISHES)
-        base_weight = 0.5 if is_light else 1.0
-
-        # Check if user has this ingredient or a close alias in pantry
-        matched_pantry_item = None
-        for p_name in pantry_names:
-            if p_name in ing_name or ing_name in p_name:
-                matched_pantry_item = p_name
-                break
-
-        # Check perishability boost
-        is_perishable = bool(matched_pantry_item and matched_pantry_item in use_first)
-        weight = base_weight * (1.5 if is_perishable else 1.0)
-        total_weight += base_weight
-
-        if matched_pantry_item:
-            matched_weight += weight
-            matched_names.append(raw_name)
-            if is_perishable:
-                rescued_use_first.append(raw_name)
-        else:
-            missing_names.append(raw_name)
-
-    coverage_ratio = min(1.0, matched_weight / total_weight) if total_weight > 0 else 0.0
+    """Calculate corpus-IDF weighted coverage with safe canonical matching and perishability tracking."""
+    emb_model = get_embedding_model()
+    pantry_keys = {resolve_canonical_token(p, emb_model) for p in pantry_names if p}
+    use_first_keys = {resolve_canonical_token(u, emb_model) for u in (use_first_names or set()) if u}
+    details = analyze_ingredient_match(recipe_ingredients, pantry_keys, use_first_keys, emb_model=emb_model)
     return (
-        round(coverage_ratio, 3),
-        len(matched_names),
-        len(recipe_ingredients),
-        matched_names,
-        missing_names,
-        rescued_use_first,
+        round(details.idf_coverage, 3),
+        details.matched_count,
+        details.total_count,
+        details.matched_names,
+        details.missing_names,
+        details.rescued_use_first,
     )
 
 
@@ -80,11 +52,7 @@ def calculate_ingredient_coverage(
     pantry_names: Set[str],
     use_first_names: Optional[Set[str]] = None,
 ) -> Tuple[float, int, int]:
-    """Calculate weighted coverage of available pantry items.
-
-    Returns:
-        (coverage_ratio, matched_count, total_count)
-    """
+    """Calculate IDF-weighted canonical coverage of available pantry items."""
     cov, matched_cnt, total_cnt, _, _, _ = calculate_detailed_coverage(
         recipe_ingredients, pantry_names, use_first_names
     )
@@ -93,47 +61,17 @@ def calculate_ingredient_coverage(
 
 def calculate_taste_match(recipe_tastes: List[str], user_tastes: List[str]) -> float:
     """Calculate taste alignment between user preferences and recipe taste profile."""
-    if not user_tastes:
-        return 0.75  # Neutral baseline when user didn't specify taste
-
-    r_set = {t.lower() for t in recipe_tastes}
-    u_set = {t.lower() for t in user_tastes}
-
-    overlap = len(r_set.intersection(u_set))
-    if overlap > 0:
-        return min(1.0, 0.6 + (0.4 * (overlap / len(u_set))))
-    return 0.25
+    return compute_taste_score(recipe_tastes, user_tastes)
 
 
 def calculate_effort_match(recipe_effort: str, user_effort: Optional[str]) -> float:
     """Calculate cooking effort alignment."""
-    if not user_effort:
-        return 0.8
-
-    r_level = EFFORT_LEVELS.get(recipe_effort.lower(), 2)
-    u_level = EFFORT_LEVELS.get(user_effort.lower(), 2)
-    diff = abs(r_level - u_level)
-
-    if diff == 0:
-        return 1.0
-    if diff == 1:
-        return 0.65
-    return 0.30
+    return compute_effort_score(recipe_effort, user_effort)
 
 
 def calculate_practicality(recipe: Dict[str, Any], matched_count: int, total_count: int) -> float:
     """Estimate practicality based on prep time and missing ingredients burden."""
-    missing_ratio = (total_count - matched_count) / max(1, total_count)
-    ingredient_feasibility = 1.0 - (0.7 * missing_ratio)
-
-    time_str = recipe.get("time", "20 min")
-    try:
-        minutes = int("".join(filter(str.isdigit, time_str)) or 20)
-    except Exception:
-        minutes = 20
-
-    time_factor = 1.0 if minutes <= 15 else 0.85 if minutes <= 30 else 0.70
-    return round(0.6 * ingredient_feasibility + 0.4 * time_factor, 3)
+    return compute_practicality_score(recipe, matched_count, total_count)
 
 
 def build_ai_reason(
@@ -143,8 +81,15 @@ def build_ai_reason(
     rescued_use_first: List[str],
     substitution: str,
     theme: str,
+    learned_soft_swaps: Optional[List[Tuple[str, str, float]]] = None,
 ) -> str:
-    """Generate dynamic, explainable reasoning for why this recipe was recommended."""
+    """Generate dynamic, explainable reasoning grounded in ML match details."""
+    if matched_cnt == 0:
+        if learned_soft_swaps:
+            orig, sub, sim = learned_soft_swaps[0]
+            return f"Closest semantic {theme} match — our embedding model suggests swapping {orig} with your {sub} ({int(sim * 100)}% culinary affinity)."
+        return f"No exact pantry overlaps yet — explore this top-rated {theme} dish or add a few staples."
+
     if matched_cnt == total_cnt and total_cnt > 0:
         if rescued_use_first:
             rescued_str = ", ".join(rescued_use_first[:2])
@@ -153,13 +98,20 @@ def build_ai_reason(
 
     if len(missing_names) == 1:
         missing_item = missing_names[0]
+        if learned_soft_swaps:
+            _, pantry_sub, _ = learned_soft_swaps[0]
+            return f"You have {matched_cnt} of {total_cnt} items for a low-waste match! Only missing {missing_item} (try your {pantry_sub})."
         if substitution:
             return f"You have {matched_cnt} of {total_cnt} items for a low-waste match! Only missing {missing_item} (Swap: {substitution})."
         return f"You have {matched_cnt} of {total_cnt} items for a low-waste match! Only missing {missing_item}."
 
     if rescued_use_first:
-        rescued_str = rescued_use_first[0]
+        rescued_str = ", ".join(rescued_use_first[:2])
         return f"Uses {matched_cnt} of {total_cnt} items and rescues {rescued_str} for a low-waste {theme} meal."
+
+    if learned_soft_swaps:
+        orig, pantry_sub, _ = learned_soft_swaps[0]
+        return f"Matches {matched_cnt} of {total_cnt} ingredients for a low-waste {theme} meal (swap {orig} with {pantry_sub})."
 
     return f"You have {matched_cnt} of {total_cnt} ingredients already for a low-waste {theme} meal."
 
@@ -168,36 +120,29 @@ def generate_recipe_badges(
     recipe: Dict[str, Any],
     missing_names: List[str],
     rescued_use_first: List[str],
+    matched_count: int = 0,
 ) -> List[str]:
     """Derive visual classification badges based on recipe attributes and match state."""
     badges = []
 
-    # Perishability / Zero Waste Badge
-    if len(missing_names) == 0 and rescued_use_first:
+    if matched_count > 0 and len(missing_names) == 0 and rescued_use_first:
         badges.append("Zero Waste")
-    elif len(missing_names) == 0:
+    elif matched_count > 0 and len(missing_names) == 0:
         badges.append("Pantry Ready")
+    elif rescued_use_first:
+        badges.append("Rescues Produce")
 
-    # Time badge
-    time_str = recipe.get("time", "20 min")
-    try:
-        minutes = int("".join(filter(str.isdigit, time_str)) or 20)
-        if minutes <= 15:
-            badges.append("Quick & Easy")
-    except Exception:
-        pass
+    minutes = parse_minutes(recipe.get("time", "20 min"), default=20) or 20
+    if minutes <= 15:
+        badges.append("Quick & Easy")
 
-    # Effort badge
     if recipe.get("effort") == "lazy":
         badges.append("Low Effort")
 
-    # Dietary tags
-    tags = recipe.get("tags", [])
-    for tag in tags:
+    for tag in recipe.get("tags", []):
         if tag in ("High-protein", "Vegetarian", "Vegan", "Gluten-free") and tag not in badges:
             badges.append(tag)
 
-    # Cuisine
     cuisine = recipe.get("cuisine")
     if cuisine and cuisine != "Global" and cuisine not in badges:
         badges.append(cuisine)
@@ -211,53 +156,106 @@ def rank_recipes(
     preferences: PreferencesInput,
     theme: str = "cozy",
 ) -> List[Dict[str, Any]]:
-    """Rank candidate recipes using the transparent 4-signal hybrid formula with perishability prioritization."""
-    pantry_names = {item.name.lower() for item in pantry}
-    use_first_names = {item.name.lower() for item in pantry if getattr(item, "shelf", None) == "use_first"}
-    scored_recipes = []
+    """Rank candidate recipes using the trained LightGBM LambdaRank + Embedding ML pipeline."""
+    if not recipes:
+        return []
 
-    for r in recipes:
-        recipe_ing = r.get("ingredients", [])
-        (
-            coverage,
-            matched_cnt,
-            total_cnt,
-            matched_names,
-            missing_names,
-            rescued_use_first,
-        ) = calculate_detailed_coverage(recipe_ing, pantry_names, use_first_names)
+    pipeline = get_ml_pipeline()
+    emb_model = pipeline.emb_model
+    pantry_keys, use_first_keys = pantry_items_to_keys(pantry, emb_model=emb_model)
 
-        taste_score = calculate_taste_match(r.get("tastes", []), preferences.tastes)
-        effort_score = calculate_effort_match(r.get("effort", "easy"), preferences.effort)
-        practicality = calculate_practicality(r, matched_cnt, total_cnt)
+    # Vectorized sparse TF-IDF and 64-d dense culinary embedding similarities
+    tfidf_sims, dense_sims = pipeline.compute_similarities(pantry_keys, recipes)
 
-        # Weighted composite score
-        composite = (
-            WEIGHT_COVERAGE * coverage
-            + WEIGHT_TASTE * taste_score
-            + WEIGHT_EFFORT * effort_score
-            + WEIGHT_PRACTICALITY * practicality
+    # Build 22-feature matrix across all candidates
+    match_details_list = []
+    feature_rows = []
+    for idx, r in enumerate(recipes):
+        details = analyze_ingredient_match(
+            r.get("ingredients", []),
+            pantry_keys,
+            use_first_keys,
+            emb_model=emb_model,
         )
+        match_details_list.append(details)
+        feat = extract_feature_vector(
+            recipe=r,
+            match=details,
+            preferences=preferences,
+            tfidf_cosine=float(tfidf_sims[idx]),
+            dense_emb_cosine=float(dense_sims[idx]),
+        )
+        feature_rows.append(feat)
 
-        # Match percentage scaled between 60 and 99
-        match_pct = int(min(99, max(60, round(composite * 100))))
+    feature_matrix = np.vstack(feature_rows)
+    raw_margins, calibrated_probs = pipeline.predict_scores(feature_matrix)
 
-        # Copy and attach metadata
+    scored_recipes: List[Dict[str, Any]] = []
+    for idx, r in enumerate(recipes):
+        details = match_details_list[idx]
+        margin = float(raw_margins[idx])
+        prob = float(calibrated_probs[idx])
+
+        if pantry_keys and details.matched_count == 0:
+            if details.learned_soft_swaps:
+                rank_score = margin - 4.0
+                match_pct = int(min(30, max(5, round(prob * 35))))
+            else:
+                rank_score = -10.0
+                prob = 0.0
+                match_pct = 0
+        elif not pantry_keys:
+            taste_s = compute_taste_score(r.get("tastes", []), preferences.tastes)
+            effort_s = compute_effort_score(r.get("effort", "easy"), preferences.effort)
+            time_s = compute_time_fit_score(r.get("time", "20 min"), preferences.time)
+            rating_s = min(1.0, float(r.get("rating", 4.7)) / 5.0)
+            prob = 0.35 * taste_s + 0.25 * effort_s + 0.25 * time_s + 0.15 * rating_s
+            rank_score = prob
+            match_pct = int(min(99, max(20, round(prob * 100))))
+        else:
+            # Small tie-break boost for rescuing expiring 'use_first' items and fitting time budget
+            time_s = compute_time_fit_score(r.get("time", "20 min"), preferences.time)
+            rank_score = margin + (0.25 * details.use_first_rescue_ratio) + (0.12 * time_s)
+            # Blend Platt probability with empirical IDF coverage for intuitive 10-99% UI match
+            blended_prob = 0.65 * prob + 0.35 * details.idf_coverage
+            if details.missing_count == 0:
+                blended_prob = max(blended_prob, 0.94)
+            match_pct = int(min(99, max(10, round(blended_prob * 100))))
+
         entry = dict(r)
         entry["match"] = match_pct
-        entry["matched_count"] = matched_cnt
-        entry["total_ingredients"] = total_cnt
-        entry["matched_ingredients"] = matched_names
-        entry["missing_ingredients"] = missing_names
-        entry["rescued_use_first"] = rescued_use_first
-        entry["composite_score"] = composite
+        entry["matched_count"] = details.matched_count
+        entry["total_ingredients"] = details.total_count
+        entry["matched_ingredients"] = details.matched_names
+        entry["missing_ingredients"] = details.missing_names
+        entry["rescued_use_first"] = details.rescued_use_first
+        entry["composite_score"] = round(prob, 5)
         entry["ai_reason"] = build_ai_reason(
-            matched_cnt, total_cnt, missing_names, rescued_use_first, r.get("substitution", ""), theme
+            details.matched_count,
+            details.total_count,
+            details.missing_names,
+            details.rescued_use_first,
+            r.get("substitution", ""),
+            theme,
+            learned_soft_swaps=details.learned_soft_swaps,
         )
-        entry["badges"] = generate_recipe_badges(r, missing_names, rescued_use_first)
-
+        entry["badges"] = generate_recipe_badges(
+            r,
+            details.missing_names,
+            details.rescued_use_first,
+            matched_count=details.matched_count,
+        )
+        entry["_sort_key"] = (
+            1 if details.matched_count > 0 else 0,
+            round(rank_score, 4),
+            len(details.rescued_use_first),
+            details.idf_coverage,
+            float(r.get("rating", 0.0)),
+        )
         scored_recipes.append(entry)
 
-    # Sort descending by composite score, then rating
-    scored_recipes.sort(key=lambda x: (x["composite_score"], x["rating"]), reverse=True)
+    scored_recipes.sort(key=lambda x: x["_sort_key"], reverse=True)
+    for item in scored_recipes:
+        item.pop("_sort_key", None)
+
     return scored_recipes

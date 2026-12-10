@@ -1,53 +1,140 @@
-"""Hard constraint filtering for dietary restrictions and food allergies."""
+"""Hard constraint filtering for dietary restrictions and food allergies.
+
+Uses canonical ingredient keys instead of naive substring checks so plant-based
+items like Eggplant (egg-free) and Coconut Milk (dairy-free) are never falsely
+rejected, while actual allergens like Mozzarella, Feta, Spaghetti, Penne, Ramen,
+and Soy Sauce are accurately enforced.
+"""
 
 from typing import List, Dict, Any, Set
+from backend.app.ml.normalizer import canonical_ingredient_key
 
-# Non-compliant ingredients for strict diets
-DAIRY_INGREDIENTS = {"milk", "cheese", "paneer", "butter", "ghee", "curd", "yogurt", "cream"}
-EGG_INGREDIENTS = {"egg", "eggs"}
-GLUTEN_INGREDIENTS = {"bread", "flour", "pasta", "wheat flour", "atta", "maida", "all-purpose flour"}
-MEAT_INGREDIENTS = {"chicken", "beef", "mutton", "fish", "salmon", "shrimp", "prawn", "pork"}
+# Strict canonical sets
+DAIRY_CANONICAL: Set[str] = {
+    "milk", "cheese", "cheddar", "mozzarella", "parmesan", "feta",
+    "halloumi", "ricotta", "cotija", "paneer", "butter", "ghee",
+    "yogurt", "cream", "sour cream",
+}
+
+EGG_CANONICAL: Set[str] = {
+    "egg", "mayonnaise",
+}
+
+MEAT_CANONICAL: Set[str] = {
+    "chicken", "chicken breast", "chicken thigh", "ground chicken",
+    "beef", "ground beef", "steak", "pork", "bacon", "sausage", "chorizo",
+    "lamb", "mutton", "salmon", "fish", "tuna", "cod", "shrimp", "prawn",
+    "crab", "calamari", "fish sauce", "oyster sauce",
+}
+
+GLUTEN_CANONICAL: Set[str] = {
+    "bread", "sourdough", "baguette", "naan", "roti", "paratha", "pita",
+    "pav", "breadcrumbs", "pasta", "spaghetti", "penne", "noodles",
+    "ramen", "udon", "couscous", "wheat flour", "all purpose flour",
+    "semolina", "soy sauce", "hoisin sauce",
+}
+
+HIGH_PROTEIN_CANONICAL: Set[str] = {
+    "egg", "chicken", "chicken breast", "chicken thigh", "ground chicken",
+    "beef", "ground beef", "steak", "pork", "bacon", "sausage", "chorizo",
+    "lamb", "mutton", "salmon", "fish", "tuna", "cod", "shrimp", "prawn",
+    "crab", "calamari", "paneer", "tofu", "tempeh", "halloumi", "ricotta",
+    "lentils", "toor dal", "moong dal", "masoor dal", "urad dal",
+    "chickpeas", "kidney beans", "black beans", "cannellini beans",
+    "soya chunks", "edamame", "quinoa", "besan", "peanuts", "peanut butter",
+    "yogurt", "cheddar", "mozzarella", "feta", "parmesan",
+}
+
+# Plant-based exceptions that contain animal words in their raw text
+PLANT_DAIRY_EXCEPTIONS = ("coconut milk", "coconut cream", "oat milk", "almond milk", "soy milk", "peanut butter", "almond butter", "cashew cream")
+GLUTEN_FREE_TORTILLA_MARKERS = ("corn tortilla", "corn tortillas")
+
+# Backward-compatible exported constants
+DAIRY_INGREDIENTS = DAIRY_CANONICAL
+EGG_INGREDIENTS = EGG_CANONICAL
+GLUTEN_INGREDIENTS = GLUTEN_CANONICAL
+MEAT_INGREDIENTS = MEAT_CANONICAL
+
+
+def _ingredient_has_dairy(raw_name: str, key: str) -> bool:
+    raw_l = raw_name.lower()
+    if any(exc in raw_l for exc in PLANT_DAIRY_EXCEPTIONS):
+        return False
+    return key in DAIRY_CANONICAL
+
+
+def _ingredient_has_egg(raw_name: str, key: str) -> bool:
+    raw_l = raw_name.lower()
+    if "eggplant" in raw_l:
+        return False
+    return key in EGG_CANONICAL
+
+
+def _ingredient_has_meat(raw_name: str, key: str) -> bool:
+    return key in MEAT_CANONICAL
+
+
+def _ingredient_has_gluten(raw_name: str, key: str) -> bool:
+    raw_l = raw_name.lower()
+    if any(m in raw_l for m in GLUTEN_FREE_TORTILLA_MARKERS):
+        return False
+    if key == "tortilla":
+        # Flour/unspecified tortillas contain gluten unless explicitly corn
+        return True
+    if any(gf in raw_l for gf in ("rice noodle", "rice vermicelli", "rice paper", "gluten-free", "tamari")):
+        return False
+    return key in GLUTEN_CANONICAL
 
 
 def is_recipe_diet_compliant(recipe: Dict[str, Any], selected_diets: List[str]) -> bool:
-    """Check whether a recipe satisfies all user-selected dietary constraints."""
+    """Check whether a recipe satisfies all user-selected dietary & allergy constraints."""
     if not selected_diets:
         return True
 
-    tags_lower: Set[str] = {t.lower() for t in recipe.get("tags", [])}
-    ingredients_lower: Set[str] = {
-        item.get("name", "").lower() for item in recipe.get("ingredients", [])
-    }
+    tags_lower: Set[str] = {str(t).lower() for t in recipe.get("tags", [])}
+    raw_ings = [str(item.get("name", "")).strip() for item in recipe.get("ingredients", [])]
+    keyed_ings = [(raw, canonical_ingredient_key(raw)) for raw in raw_ings if raw]
 
     for diet in selected_diets:
-        d = diet.lower()
+        d = diet.strip().lower()
 
         # Vegetarian filter
         if d in ("veg", "vegetarian"):
-            if any(meat in ing for meat in MEAT_INGREDIENTS for ing in ingredients_lower):
+            if any(_ingredient_has_meat(raw, key) for raw, key in keyed_ings):
                 return False
 
         # Vegan filter
         elif d in ("vegan",):
-            if "vegan" not in tags_lower:
-                if any(non_veg in ing for non_veg in (MEAT_INGREDIENTS | DAIRY_INGREDIENTS | EGG_INGREDIENTS) for ing in ingredients_lower):
-                    return False
+            if any(
+                _ingredient_has_meat(raw, key)
+                or _ingredient_has_dairy(raw, key)
+                or _ingredient_has_egg(raw, key)
+                or key == "honey"
+                for raw, key in keyed_ings
+            ):
+                return False
 
         # Dairy-free filter
         elif d in ("df", "dairy-free", "dairy_free"):
-            if any(dairy in ing for dairy in DAIRY_INGREDIENTS for ing in ingredients_lower):
+            if any(_ingredient_has_dairy(raw, key) for raw, key in keyed_ings):
                 return False
 
         # Egg-free filter
         elif d in ("ef", "egg-free", "egg_free"):
-            if any(egg in ing for egg in EGG_INGREDIENTS for ing in ingredients_lower):
+            if any(_ingredient_has_egg(raw, key) for raw, key in keyed_ings):
                 return False
 
         # Gluten-free filter
         elif d in ("gf", "gluten-free", "gluten_free"):
-            if "gluten-free" not in tags_lower:
-                if any(gluten in ing for gluten in GLUTEN_INGREDIENTS for ing in ingredients_lower):
-                    return False
+            if any(_ingredient_has_gluten(raw, key) for raw, key in keyed_ings):
+                return False
+
+        # High-protein filter
+        elif d in ("hp", "high-protein", "high_protein"):
+            has_hp_tag = "high-protein" in tags_lower
+            has_hp_ing = any(key in HIGH_PROTEIN_CANONICAL for _, key in keyed_ings)
+            if not (has_hp_tag or has_hp_ing):
+                return False
 
     return True
 

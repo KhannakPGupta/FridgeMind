@@ -7,7 +7,8 @@
     "difficulty": "Easy",
     "tags": [
       "Vegetarian",
-      "High-protein"
+      "High-protein",
+      "Gluten-free"
     ],
     "desc": "Silky eggs with burst cherry tomatoes, fresh spinach & gooey melted cheese.",
     "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
@@ -553,7 +554,8 @@
     "difficulty": "Easy",
     "tags": [
       "Vegan",
-      "Vegetarian"
+      "Vegetarian",
+      "Gluten-free"
     ],
     "desc": "Light, fluffy flattened rice tossed with sauteed onions, mustard seeds, crunchy peanuts, and lemon.",
     "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=600&h=380&fit=crop&auto=format",
@@ -1227,7 +1229,6 @@
     "difficulty": "Easy",
     "tags": [
       "Vegetarian",
-      "Gluten-free",
       "High-protein"
     ],
     "desc": "A beloved Chinese homestyle classic: silky scrambled eggs tossed with juicy, sweet-savory tomatoes and scallions.",
@@ -1306,6 +1307,11 @@
         "unit": "g"
       },
       {
+        "name": "Kimchi",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
         "name": "Eggs",
         "amount": 2,
         "unit": ""
@@ -1360,7 +1366,6 @@
     "tags": [
       "Vegan",
       "Vegetarian",
-      "Gluten-free",
       "High-protein"
     ],
     "desc": "Crispy pan-seared tofu cubes and tender bok choy tossed in a fragrant ginger-garlic soy reduction.",
@@ -1618,8 +1623,7 @@
     "time": "15 min",
     "difficulty": "Easy",
     "tags": [
-      "Vegetarian",
-      "Gluten-free"
+      "Vegetarian"
     ],
     "desc": "Crisp tortilla chips lightly simmered in warm salsa roja, topped with crumbled cheese and onions.",
     "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=380&fit=crop&auto=format",
@@ -1682,7 +1686,7 @@
   },
   {
     "id": 38,
-    "name": "Authentic Shakshuka",
+    "name": "Moroccan Feta & Chickpea Shakshuka",
     "cuisine": "Mediterranean",
     "time": "20 min",
     "difficulty": "Easy",
@@ -1691,7 +1695,7 @@
       "High-protein",
       "Gluten-free"
     ],
-    "desc": "Eggs poached gently in a bubbling sauce of spiced crushed tomatoes, bell peppers, garlic & onions.",
+    "desc": "Spiced tomato pepper skillet with protein-rich chickpeas, poached eggs, and salty crumbled feta.",
     "image": "https://images.unsplash.com/photo-1590412200988-a436970781fa?w=600&h=380&fit=crop&auto=format",
     "cal": "310 cal",
     "rating": 4.9,
@@ -1728,6 +1732,21 @@
         "name": "Olive Oil",
         "amount": 15,
         "unit": "ml"
+      },
+      {
+        "name": "Feta Cheese",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
       }
     ],
     "steps": [
@@ -2225,7 +2244,8 @@
     "time": "10 min",
     "difficulty": "Easy",
     "tags": [
-      "Vegetarian"
+      "Vegetarian",
+      "Gluten-free"
     ],
     "desc": "Crispy samosas crushed and smothered with warm spiced chickpeas, cool yogurt, and tangy chutneys.",
     "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&h=380&fit=crop&auto=format",
@@ -2294,7 +2314,8 @@
     "difficulty": "Easy",
     "tags": [
       "Gluten-free",
-      "High-protein"
+      "High-protein",
+      "Vegetarian"
     ],
     "desc": "Golden-seared hard boiled eggs simmered in a deeply spiced rustic tomato, onion, and garlic masala.",
     "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
@@ -2361,7 +2382,6 @@
     "time": "20 min",
     "difficulty": "Easy",
     "tags": [
-      "Vegan",
       "Vegetarian",
       "Gluten-free"
     ],
@@ -2573,7 +2593,6 @@
     "difficulty": "Medium",
     "tags": [
       "Vegetarian",
-      "Gluten-free",
       "High-protein"
     ],
     "desc": "Delicately sweet and savory golden rolled eggs, layered into a tender, pillow-soft omelette log.",
@@ -2636,8 +2655,7 @@
     "time": "20 min",
     "difficulty": "Medium",
     "tags": [
-      "Vegetarian",
-      "Gluten-free"
+      "Vegetarian"
     ],
     "desc": "Chewy rice noodles stir-fried in sweet-tangy tamarind sauce with golden tofu, crunchy peanuts, and fresh lime.",
     "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&h=380&fit=crop&auto=format",
@@ -3941,7 +3959,8 @@
     "time": "15 min",
     "difficulty": "Medium",
     "tags": [
-      "Vegetarian"
+      "Vegetarian",
+      "Vegan"
     ],
     "desc": "Crispy cornstarch-crusted silken tofu cubes bathed in a warm, fragrant soy-mirin dashi broth.",
     "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
@@ -4014,7 +4033,8 @@
     "time": "12 min",
     "difficulty": "Easy",
     "tags": [
-      "Vegetarian"
+      "Vegetarian",
+      "Vegan"
     ],
     "desc": "Golden, lacy-edged Korean savory pancake packed with zesty aged kimchi and sweet scallions.",
     "image": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&h=380&fit=crop&auto=format",
@@ -4084,7 +4104,8 @@
     "difficulty": "Medium",
     "tags": [
       "Vegetarian",
-      "High-protein"
+      "High-protein",
+      "Gluten-free"
     ],
     "desc": "Warm rice crowned with seasoned sautéed spinach, carrots, bean sprouts, fried egg, and gochujang sauce.",
     "image": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&h=380&fit=crop&auto=format",
@@ -4828,7 +4849,8 @@
     "tags": [
       "Vegetarian",
       "Fresh & Light",
-      "Dairy-free"
+      "Dairy-free",
+      "Vegan"
     ],
     "desc": "Warm rice vermicelli noodles tossed with lemongrass, crisp cucumber, carrots, mint, and a tangy lime dressing.",
     "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&h=380&fit=crop&auto=format",
@@ -4903,7 +4925,9 @@
     "tags": [
       "Vegan",
       "High-protein",
-      "Dairy-free"
+      "Dairy-free",
+      "Vegetarian",
+      "Gluten-free"
     ],
     "desc": "Golden pan-crisped chickpea patties served over fluffy garlic rice, diced tomatoes, and lemon tahini drizzle.",
     "image": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=600&h=380&fit=crop&auto=format",
@@ -4977,7 +5001,9 @@
     "tags": [
       "Vegetarian",
       "Fresh & Light",
-      "Dairy-free"
+      "Dairy-free",
+      "High-protein",
+      "Vegan"
     ],
     "desc": "Warm rice vermicelli noodles tossed with lemongrass, crisp cucumber, carrots, mint, and a tangy lime dressing.",
     "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&h=380&fit=crop&auto=format",
@@ -4990,6 +5016,11 @@
       {
         "name": "Rice Noodles",
         "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tofu",
+        "amount": 200,
         "unit": "g"
       },
       {
@@ -5021,6 +5052,11 @@
         "name": "Soy Sauce",
         "amount": 2,
         "unit": "tbsp"
+      },
+      {
+        "name": "Lemongrass",
+        "amount": 1,
+        "unit": "stalk"
       }
     ],
     "steps": [
@@ -5052,7 +5088,8 @@
     "tags": [
       "Vegan",
       "Gluten-free",
-      "High-protein"
+      "High-protein",
+      "Vegetarian"
     ],
     "desc": "Fragrant garlic, cumin, and coriander simmered with tender chickpeas, wilted spinach, and lemon zest.",
     "image": "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&h=380&fit=crop&auto=format",
@@ -5117,7 +5154,8 @@
     "tags": [
       "Vegetarian",
       "Quick & Easy",
-      "High-protein"
+      "High-protein",
+      "Gluten-free"
     ],
     "desc": "Soft, custardy French rolled omelette packed with fresh minced herbs, garlic butter, and creamy melted cheese.",
     "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
@@ -5198,7 +5236,7 @@
         "unit": ""
       },
       {
-        "name": "Cheese",
+        "name": "Feta Cheese",
         "amount": 50,
         "unit": "g"
       },
@@ -5211,6 +5249,11 @@
         "name": "Olive Oil",
         "amount": 2,
         "unit": "tbsp"
+      },
+      {
+        "name": "Dill",
+        "amount": 15,
+        "unit": "g"
       }
     ],
     "steps": [
@@ -5258,6 +5301,11 @@
         "unit": ""
       },
       {
+        "name": "Sweet Corn",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
         "name": "Garlic",
         "amount": 2,
         "unit": "cloves"
@@ -5302,7 +5350,8 @@
     "tags": [
       "Vegan",
       "Gluten-free",
-      "Comfort Food"
+      "Comfort Food",
+      "Vegetarian"
     ],
     "desc": "Soothing coconut soup infused with fresh ginger, garlic, lime leaves, and tender baby spinach.",
     "image": "https://images.unsplash.com/photo-1547928576-a4a33237cbc3?w=600&h=380&fit=crop&auto=format",
@@ -5313,7 +5362,7 @@
     "servings": 2,
     "ingredients": [
       {
-        "name": "Milk",
+        "name": "Coconut Milk",
         "amount": 200,
         "unit": "ml"
       },
@@ -5333,9 +5382,14 @@
         "unit": ""
       },
       {
-        "name": "Soy Sauce",
+        "name": "Tamari",
         "amount": 1,
         "unit": "tbsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 20,
+        "unit": "g"
       }
     ],
     "steps": [
@@ -5367,7 +5421,8 @@
     "tags": [
       "Vegan",
       "High-protein",
-      "Comfort Food"
+      "Comfort Food",
+      "Vegetarian"
     ],
     "desc": "Plump white beans simmered in sweet crushed garlic tomatoes with olive oil and torn fresh basil.",
     "image": "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&h=380&fit=crop&auto=format",
@@ -5483,5 +5538,7062 @@
     ],
     "effort": "easy",
     "id": 121
+  },
+  {
+    "id": 122,
+    "name": "Classic Butter Chicken (Murgh Makhani)",
+    "cuisine": "Indian",
+    "time": "30 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Tender spiced chicken simmered in a velvety tomato, butter, and garam masala gravy.",
+    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&h=380&fit=crop&auto=format",
+    "cal": "460 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Heavy Cream",
+        "amount": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 2,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Toss diced chicken breast with garam masala, ginger, garlic, and salt.",
+      "Sear chicken in half the butter over medium-high heat until lightly charred.",
+      "Add crushed tomatoes and simmer until thickened into a glossy sauce.",
+      "Swirl in remaining butter and heavy cream; simmer 3 minutes and serve warm."
+    ],
+    "stepTimers": [
+      0,
+      360,
+      600,
+      180
+    ],
+    "substitution": "Use coconut cream instead of heavy cream for a lighter finish.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 123,
+    "name": "Garlic Herb Pan-Seared Chicken Breast",
+    "cuisine": "Continental",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Juicy golden-crusted chicken breast basted with garlic butter, lemon, and thyme.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Thyme",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Pat chicken dry and season generously with salt, black pepper, and thyme.",
+      "Sear in olive oil over medium-high heat for 5 minutes per side until golden.",
+      "Drop in butter, smashed garlic cloves, and lemon juice; baste for 2 minutes.",
+      "Rest 3 minutes before slicing and spooning garlic pan juices on top."
+    ],
+    "stepTimers": [
+      0,
+      600,
+      120,
+      180
+    ],
+    "substitution": "Swap thyme with rosemary or parsley; use olive oil instead of butter for dairy-free.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 124,
+    "name": "Wok-Tossed Chicken Fried Rice",
+    "cuisine": "Chinese",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Smoky high-heat fried rice loaded with tender chicken, scrambled eggs, peas, and soy sauce.",
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&h=380&fit=crop&auto=format",
+    "cal": "420 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Scallion",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Green Peas",
+        "amount": 60,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Stir-fry bite-sized chicken with minced garlic over high heat until cooked through.",
+      "Push chicken aside, scramble the eggs in the wok, and toss together.",
+      "Add cold cooked rice and green peas; stir-fry briskly until grains separate.",
+      "Drizzle soy sauce around the edges, toss with sliced scallions, and serve."
+    ],
+    "stepTimers": [
+      240,
+      120,
+      240,
+      60
+    ],
+    "substitution": "Use tamari instead of soy sauce to make this dish gluten-free.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 125,
+    "name": "Spicy Thai Basil Chicken (Pad Krapow Gai)",
+    "cuisine": "Thai",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Fiery Bangkok street-style ground chicken stir-fried with garlic, chilies, and fragrant basil over rice.",
+    "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ground Chicken",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Green Chili",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Basil",
+        "amount": 1,
+        "unit": "cup"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Rice",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Sauté crushed garlic and chilies in hot oil until fragrant.",
+      "Add ground chicken and stir-fry on high heat until browned and crisp at edges.",
+      "Stir in soy sauce and fold in fresh basil leaves until just wilted.",
+      "Serve over steamed rice topped with a crispy fried egg."
+    ],
+    "stepTimers": [
+      60,
+      300,
+      60,
+      180
+    ],
+    "substitution": "Swap ground chicken with finely diced chicken breast or firm tofu.",
+    "tastes": [
+      "spicy",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 126,
+    "name": "Lemon Garlic Chicken & Broccoli Pasta",
+    "cuisine": "Italian",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Al dente penne tossed with seared chicken, crisp-tender broccoli, garlic, lemon zest, and parmesan.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "470 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Pasta",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 40,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Boil pasta in salted water, adding broccoli florets in the final 3 minutes.",
+      "Sear seasoned diced chicken in olive oil until golden; add minced garlic.",
+      "Toss drained pasta, broccoli, and a splash of pasta water into the skillet.",
+      "Finish with fresh lemon juice, zest, and grated parmesan."
+    ],
+    "stepTimers": [
+      540,
+      360,
+      120,
+      60
+    ],
+    "substitution": "Use spinach or zucchini in place of broccoli.",
+    "tastes": [
+      "savory",
+      "fresh",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 127,
+    "name": "Honey Soy Glazed Chicken Thighs",
+    "cuisine": "Japanese",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Caramelized sticky-sweet chicken thighs glazed in honey, soy sauce, garlic, and ginger.",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&h=380&fit=crop&auto=format",
+    "cal": "440 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Thigh",
+        "amount": 340,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Honey",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Scallion",
+        "amount": 2,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Whisk soy sauce, honey, grated ginger, and minced garlic in a small bowl.",
+      "Sear chicken thighs skin-side down until deeply golden and cooked through.",
+      "Pour glaze into the skillet and bubble until glossy and thick.",
+      "Slice and serve over warm rice with chopped scallions."
+    ],
+    "stepTimers": [
+      0,
+      600,
+      180,
+      60
+    ],
+    "substitution": "Swap honey with maple syrup and soy sauce with tamari.",
+    "tastes": [
+      "sweet",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 128,
+    "name": "Cheesy Chicken & Bell Pepper Quesadillas",
+    "cuisine": "Mexican",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Crispy griddled tortillas stuffed with spiced chicken, sweet bell peppers, onion, and melted cheddar.",
+    "image": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?w=600&h=380&fit=crop&auto=format",
+    "cal": "450 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Tortilla",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Cheddar Cheese",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Butter",
+        "amount": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Sauté diced chicken, sliced bell pepper, and onion with a pinch of paprika until tender.",
+      "Layer filling and shredded cheddar over half of each tortilla and fold.",
+      "Toast in a buttered skillet 2–3 minutes per side until crisp and melty.",
+      "Slice into wedges and serve hot."
+    ],
+    "stepTimers": [
+      360,
+      0,
+      300,
+      0
+    ],
+    "substitution": "Use mozzarella or any melting cheese if out of cheddar.",
+    "tastes": [
+      "savory",
+      "comfort",
+      "spicy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 129,
+    "name": "Creamy Tuscan Garlic Spinach Chicken",
+    "cuisine": "Italian",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Pan-seared chicken breast nestled in a rich garlic cream sauce with tomatoes and wilted spinach.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Heavy Cream",
+        "amount": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sear seasoned chicken breasts in olive oil until golden and cooked through; set aside.",
+      "Sauté garlic and halved tomatoes in the same skillet until softened.",
+      "Pour in heavy cream and parmesan; simmer until thickened, then wilt in spinach.",
+      "Return chicken to the sauce, spoon over top, and serve."
+    ],
+    "stepTimers": [
+      480,
+      180,
+      240,
+      60
+    ],
+    "substitution": "Swap heavy cream with coconut cream or milk + butter.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 130,
+    "name": "Homestyle Indian Chicken Curry",
+    "cuisine": "Indian",
+    "time": "30 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Aromatic everyday North Indian chicken curry slow-simmered with caramelized onions, tomatoes, ginger, and spices.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cooking Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Brown finely sliced onions in oil with ginger and garlic until deeply golden.",
+      "Stir in turmeric, garam masala, and chopped tomatoes; cook until oil separates.",
+      "Add chicken pieces, coat in masala, add a splash of water, and simmer covered 15 minutes.",
+      "Garnish with fresh coriander and serve with rice or roti."
+    ],
+    "stepTimers": [
+      420,
+      300,
+      900,
+      60
+    ],
+    "substitution": "Use chicken thighs for extra tenderness, or swap with paneer for vegetarian.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 131,
+    "name": "Mediterranean Chicken & Chickpea Bowl",
+    "cuisine": "Mediterranean",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Herb-grilled chicken served over crisp cucumber, tomatoes, chickpeas, lemon, and crumbled feta.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Feta Cheese",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Rub chicken with olive oil, lemon juice, oregano, and salt; sear 5 minutes per side.",
+      "Toss chickpeas, diced cucumber, and tomatoes with lemon juice and olive oil.",
+      "Slice warm chicken over the bowls and top with crumbled feta."
+    ],
+    "stepTimers": [
+      600,
+      120,
+      60
+    ],
+    "substitution": "Omit feta for a dairy-free bowl or swap chicken with grilled halloumi.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 132,
+    "name": "Quick Chicken & Vegetable Stir-Fry",
+    "cuisine": "East Asian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Crisp broccoli, carrots, and tender chicken strips glazed in savory garlic-ginger soy sauce.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "350 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Stir-fry sliced chicken in hot oil until golden; transfer to a plate.",
+      "Toss broccoli florets and sliced carrots with garlic and ginger for 4 minutes.",
+      "Return chicken, splash in soy sauce and sesame oil, and toss for 2 minutes."
+    ],
+    "stepTimers": [
+      240,
+      240,
+      120
+    ],
+    "substitution": "Swap broccoli with bok choy or bell peppers.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 133,
+    "name": "Cozy Chicken Noodle Soup",
+    "cuisine": "American",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Soothing golden broth brimming with shredded chicken, carrots, celery, garlic, and tender noodles.",
+    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&h=380&fit=crop&auto=format",
+    "cal": "330 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Noodles",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Celery",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sauté diced onion, carrot, celery, and garlic in olive oil for 5 minutes.",
+      "Add water, diced chicken, and a pinch of thyme; simmer gently for 12 minutes.",
+      "Stir in noodles and cook 5 minutes until tender; season with salt and pepper."
+    ],
+    "stepTimers": [
+      300,
+      720,
+      300
+    ],
+    "substitution": "Use rice instead of noodles for a gluten-free chicken rice soup.",
+    "tastes": [
+      "comfort",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 134,
+    "name": "Pan-Seared Lemon Garlic Butter Salmon",
+    "cuisine": "European",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Crispy-skinned salmon fillets basted in fragrant garlic butter, fresh lemon, and parsley.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "420 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Salmon",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Pat salmon fillets dry and season with salt and black pepper.",
+      "Sear skin-side down in olive oil over medium-high heat for 4 minutes until crisp.",
+      "Flip salmon, add butter, minced garlic, and lemon juice; baste 3 minutes until flaky.",
+      "Finish with chopped parsley and extra lemon wedges."
+    ],
+    "stepTimers": [
+      0,
+      240,
+      180,
+      0
+    ],
+    "substitution": "Use olive oil instead of butter for dairy-free; works equally well with cod.",
+    "tastes": [
+      "savory",
+      "fresh",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 135,
+    "name": "Teriyaki Glazed Salmon & Bok Choy Rice Bowl",
+    "cuisine": "Japanese",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Flaky salmon brushed with homemade soy-honey glaze over jasmine rice and garlicky bok choy.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "460 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Salmon",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Bok Choy",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Honey",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Sear salmon fillets for 3 minutes per side until browned.",
+      "Pour mixed soy sauce, honey, and grated ginger into the pan to glaze the fish.",
+      "Quickly sauté bok choy with a drizzle of sesame oil until bright green.",
+      "Plate over steamed rice and spoon pan glaze on top."
+    ],
+    "stepTimers": [
+      360,
+      120,
+      180,
+      0
+    ],
+    "substitution": "Swap bok choy with broccoli or spinach.",
+    "tastes": [
+      "sweet",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 136,
+    "name": "Spicy Garlic Butter Shrimp Skillet",
+    "cuisine": "Mediterranean",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Plump, juicy shrimp sizzling in golden garlic butter, red chili flakes, and fresh lemon.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "290 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Shrimp",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Red Chili",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Melt butter in a hot skillet and sauté minced garlic and chili flakes for 45 seconds.",
+      "Add patted-dry shrimp in a single layer and sear 2 minutes per side until pink.",
+      "Squeeze fresh lemon juice over the skillet, toss with parsley, and serve immediately."
+    ],
+    "stepTimers": [
+      45,
+      240,
+      30
+    ],
+    "substitution": "Works identically with prawns; swap butter for olive oil if dairy-free.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "tangy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 137,
+    "name": "Garlic Shrimp Scampi Spaghetti",
+    "cuisine": "Italian",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Restaurant-style spaghetti tangled with garlic butter shrimp, lemon zest, olive oil, and parsley.",
+    "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&h=380&fit=crop&auto=format",
+    "cal": "450 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Shrimp",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Spaghetti",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Cook spaghetti until al dente, reserving 1/2 cup pasta water.",
+      "Sauté garlic in butter and olive oil; cook shrimp 2 minutes per side until pink.",
+      "Toss spaghetti, lemon juice, pasta water, and parsley into the skillet until glossy."
+    ],
+    "stepTimers": [
+      540,
+      240,
+      120
+    ],
+    "substitution": "Use penne or rice noodles if out of spaghetti.",
+    "tastes": [
+      "savory",
+      "tangy",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 138,
+    "name": "Thai Coconut Prawn Curry",
+    "cuisine": "Thai",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Fragrant coconut milk broth infused with ginger, lime, chilies, and tender juicy prawns.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Prawns",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut Milk",
+        "amount": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Green Chili",
+        "amount": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Sauté garlic, ginger, chili, and sliced bell pepper for 3 minutes.",
+      "Pour in coconut milk and simmer gently for 6 minutes until aromatic.",
+      "Add prawns and poach 3–4 minutes until opaque and pink.",
+      "Finish with fresh lime juice and serve with steamed rice."
+    ],
+    "stepTimers": [
+      180,
+      360,
+      240,
+      0
+    ],
+    "substitution": "Swap prawns with firm fish fillets or crispy tofu.",
+    "tastes": [
+      "spicy",
+      "creamy",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 139,
+    "name": "Golden Tuna & Cheddar Melt Toast",
+    "cuisine": "American",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Toasted bread piled with zesty lemon-mayo tuna salad and bubbling melted cheddar cheese.",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
+    "cal": "380 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tuna",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Bread",
+        "amount": 4,
+        "unit": "slices"
+      },
+      {
+        "name": "Cheddar Cheese",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Mayonnaise",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.25,
+        "unit": ""
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Mix drained tuna with mayonnaise, finely diced onion, lemon juice, and black pepper.",
+      "Spread mixture over bread slices and top with cheddar cheese.",
+      "Pan-toast or broil 4 minutes until bread is crisp and cheese melts golden."
+    ],
+    "stepTimers": [
+      60,
+      0,
+      240
+    ],
+    "substitution": "Use Greek yogurt in place of mayonnaise for higher protein.",
+    "tastes": [
+      "savory",
+      "comfort",
+      "creamy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 140,
+    "name": "Mediterranean Pan-Seared Cod with Tomatoes & Olives",
+    "cuisine": "Mediterranean",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Flaky white fish poached in a bright olive oil skillet of burst tomatoes, garlic, olives, and lemon.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "310 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Cod",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Olives",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Warm olive oil and sauté sliced garlic, tomatoes, and olives for 5 minutes.",
+      "Nestle seasoned cod fillets into the tomato sauce, cover, and simmer 8 minutes.",
+      "Squeeze fresh lemon over the pan and serve with crusty bread or rice."
+    ],
+    "stepTimers": [
+      300,
+      480,
+      0
+    ],
+    "substitution": "Works with any mild white fish fillet.",
+    "tastes": [
+      "fresh",
+      "savory",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 141,
+    "name": "Coastal Goan Coconut Fish Curry",
+    "cuisine": "Indian",
+    "time": "25 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Silky spiced coconut fish curry tempered with curry leaves, turmeric, onion, and tangy tomato.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "380 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Fish Fillet",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut Milk",
+        "amount": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Curry Leaves",
+        "amount": 10,
+        "unit": "leaves"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Red Chili",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Sauté chopped onion and curry leaves until golden.",
+      "Add turmeric, red chili, and tomatoes; cook down into a fragrant paste.",
+      "Pour in coconut milk, bring to a gentle simmer, and slide in fish pieces.",
+      "Simmer gently 6–8 minutes without stirring roughly; serve with steamed rice."
+    ],
+    "stepTimers": [
+      300,
+      240,
+      120,
+      420
+    ],
+    "substitution": "Substitute prawns or firm tofu for fish.",
+    "tastes": [
+      "spicy",
+      "tangy",
+      "creamy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 142,
+    "name": "Crispy Fish Tacos with Avocado Crema",
+    "cuisine": "Mexican",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Spiced pan-seared fish tucked into warm tortillas with crunchy cabbage, lime, and creamy avocado.",
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Fish Fillet",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Tortilla",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cabbage",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Coriander",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Season fish fillets with paprika, cumin, and salt; pan-sear 3 minutes per side.",
+      "Mash avocado with lime juice and a pinch of salt; toss shredded cabbage with lime.",
+      "Warm tortillas, fill with flaked fish, slaw, avocado, and fresh coriander."
+    ],
+    "stepTimers": [
+      360,
+      60,
+      60
+    ],
+    "substitution": "Use corn tortillas to keep this meal gluten-free.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 143,
+    "name": "Korean Ground Beef Bulgogi Rice Bowl",
+    "cuisine": "Korean",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Sweet-savory caramelized ground beef with garlic, ginger, soy, and sesame over hot steamed rice.",
+    "image": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&h=380&fit=crop&auto=format",
+    "cal": "480 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ground Beef",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Scallion",
+        "amount": 3,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Brown ground beef in a hot skillet with minced garlic and grated ginger.",
+      "Stir in soy sauce, sesame oil, and a drizzle of honey or pinch of chili flakes.",
+      "Simmer 3 minutes until glossy, then spoon over steamed rice with sliced scallions."
+    ],
+    "stepTimers": [
+      360,
+      60,
+      180
+    ],
+    "substitution": "Swap ground beef with ground chicken or crumbled extra-firm tofu.",
+    "tastes": [
+      "savory",
+      "sweet",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 144,
+    "name": "Classic Beef & Broccoli Stir-Fry",
+    "cuisine": "Chinese",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Velvety sliced beef and vibrant broccoli florets coated in a rich garlic-ginger oyster soy glaze.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Beef",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Cornstarch",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Toss thinly sliced beef with cornstarch and 1 tbsp soy sauce.",
+      "Sear beef on high heat for 3 minutes until browned; remove from wok.",
+      "Stir-fry broccoli, garlic, and ginger with a splash of water until crisp-tender.",
+      "Return beef, add remaining soy sauce and sesame oil, and toss until glossy."
+    ],
+    "stepTimers": [
+      0,
+      180,
+      240,
+      120
+    ],
+    "substitution": "Use tamari for gluten-free or mushrooms/tofu for plant-based.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 145,
+    "name": "Rich Homestyle Spaghetti Bolognese",
+    "cuisine": "Italian",
+    "time": "30 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Hearty slow-simmered ground beef and tomato ragu ladled over twirled spaghetti with parmesan.",
+    "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&h=380&fit=crop&auto=format",
+    "cal": "510 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ground Beef",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Spaghetti",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Sauté diced onion and garlic in olive oil until softened.",
+      "Add ground beef and brown thoroughly, breaking it up with a wooden spoon.",
+      "Pour in crushed tomatoes and simmer 15 minutes until rich and thick.",
+      "Toss with al dente spaghetti and shower with grated parmesan."
+    ],
+    "stepTimers": [
+      240,
+      360,
+      900,
+      60
+    ],
+    "substitution": "Use lentils in place of ground beef for a hearty vegetarian bolognese.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 146,
+    "name": "Garlic Butter Seared Steak & Mushrooms",
+    "cuisine": "French",
+    "time": "20 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Crusty cast-iron seared steak basted in rosemary garlic butter alongside golden browned mushrooms.",
+    "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?w=600&h=380&fit=crop&auto=format",
+    "cal": "520 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Steak",
+        "amount": 340,
+        "unit": "g"
+      },
+      {
+        "name": "Mushroom",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Rosemary",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sear seasoned steak in smoking-hot olive oil 3–4 minutes per side.",
+      "Add butter, smashed garlic, and rosemary; baste continuously for 1 minute, then rest.",
+      "Sauté sliced mushrooms in the flavorful steak drippings until golden brown.",
+      "Slice steak against the grain and serve topped with garlic mushrooms."
+    ],
+    "stepTimers": [
+      420,
+      60,
+      300,
+      0
+    ],
+    "substitution": "Use thyme if out of rosemary.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "chef"
+  },
+  {
+    "id": 147,
+    "name": "Authentic Roman Spaghetti Carbonara",
+    "cuisine": "Italian",
+    "time": "18 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Silky egg-and-parmesan emulsion tossed with crispy bacon, cracked black pepper, and spaghetti.",
+    "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&h=380&fit=crop&auto=format",
+    "cal": "490 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Spaghetti",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Bacon",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Parmesan",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Black Pepper",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Boil spaghetti until al dente and reserve 1/2 cup starchy pasta water.",
+      "Crisp chopped bacon in a skillet until golden; turn off heat.",
+      "Whisk eggs with grated parmesan and generous cracked black pepper.",
+      "Toss hot spaghetti with bacon, then off-heat stir in egg mixture and pasta water until glossy."
+    ],
+    "stepTimers": [
+      540,
+      300,
+      0,
+      120
+    ],
+    "substitution": "Swap bacon with crispy sautéed mushrooms for vegetarian carbonara.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "chef"
+  },
+  {
+    "id": 148,
+    "name": "Crispy Bacon, Egg & Cheese Breakfast Toast",
+    "cuisine": "American",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Golden buttered toast layered with smoky crispy bacon, soft folded eggs, and melted cheddar.",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
+    "cal": "440 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Bacon",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Bread",
+        "amount": 4,
+        "unit": "slices"
+      },
+      {
+        "name": "Cheddar Cheese",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Fry bacon strips in a skillet until crisp; drain on a paper towel.",
+      "Scramble eggs softly in butter and fold in shredded cheddar until melted.",
+      "Toast bread slices golden and pile high with cheesy eggs and bacon."
+    ],
+    "stepTimers": [
+      300,
+      180,
+      120
+    ],
+    "substitution": "Add sliced avocado or tomato for extra freshness.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 149,
+    "name": "One-Pan Sausage & Bell Pepper Penne",
+    "cuisine": "Italian",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Hearty browned sausage slices tossed with sweet bell peppers, garlic tomato sauce, and penne.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "480 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Sausage",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Penne",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Boil penne in salted water until al dente.",
+      "Brown sliced sausage in a wide skillet; add bell pepper, onion, and garlic.",
+      "Stir in chopped tomatoes and simmer 6 minutes; toss with drained penne."
+    ],
+    "stepTimers": [
+      600,
+      360,
+      360
+    ],
+    "substitution": "Use chorizo for a smokier spice kick.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 150,
+    "name": "Smoky Chorizo & Crispy Potato Skillet",
+    "cuisine": "Spanish",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Golden diced potatoes fried in smoky chorizo oil with onions, garlic, and runny skillet eggs.",
+    "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&h=380&fit=crop&auto=format",
+    "cal": "460 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chorizo",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Paprika",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Crisp sliced chorizo in a skillet so it releases its smoky red oil.",
+      "Add diced potatoes, onion, garlic, and paprika; sauté 12 minutes until potatoes are crisp.",
+      "Crack eggs into wells, cover 3 minutes until whites set, and serve right from the pan."
+    ],
+    "stepTimers": [
+      240,
+      720,
+      180
+    ],
+    "substitution": "Use smoked sausage if chorizo is unavailable.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 151,
+    "name": "Spicy Pork & Cabbage Stir-Fry",
+    "cuisine": "East Asian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Juicy seared pork strips wok-tossed with crisp-tender cabbage, garlic, ginger, and chili soy glaze.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Pork",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Cabbage",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Red Chili",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sear thinly sliced pork on high heat with ginger and garlic until browned.",
+      "Toss in shredded cabbage and stir-fry 4 minutes until charred at the edges.",
+      "Splash with soy sauce, chili flakes, and sesame oil; serve hot over rice."
+    ],
+    "stepTimers": [
+      240,
+      240,
+      60
+    ],
+    "substitution": "Swap pork with chicken or sliced mushrooms.",
+    "tastes": [
+      "spicy",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 152,
+    "name": "Spiced Indian Lamb Keema Matar",
+    "cuisine": "Indian",
+    "time": "30 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Aromatic minced lamb simmered with sweet green peas, tomatoes, ginger, and warming garam masala.",
+    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&h=380&fit=crop&auto=format",
+    "cal": "470 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Lamb",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Green Peas",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Coriander",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Brown finely chopped onion, ginger, and garlic in hot oil.",
+      "Add minced lamb and spices; sauté until browned and fragrant.",
+      "Stir in tomatoes and green peas; simmer covered 15 minutes until rich.",
+      "Garnish with fresh coriander and serve with pav bread or rice."
+    ],
+    "stepTimers": [
+      300,
+      360,
+      900,
+      0
+    ],
+    "substitution": "Works great with ground beef, mutton, or soya chunks.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 153,
+    "name": "Classic Punjabi Aloo Gobi",
+    "cuisine": "Indian",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Golden roasted cauliflower florets and tender potatoes tossed with cumin, turmeric, ginger, and tomatoes.",
+    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&h=380&fit=crop&auto=format",
+    "cal": "270 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Cauliflower",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cooking Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Temper cumin seeds in warm oil; sauté onion and ginger until soft.",
+      "Add turmeric, diced potatoes, and cauliflower florets; toss to coat.",
+      "Stir in tomatoes, cover, and cook 15 minutes until tender and caramelized.",
+      "Finish with fresh coriander and a squeeze of lemon."
+    ],
+    "stepTimers": [
+      180,
+      180,
+      900,
+      0
+    ],
+    "substitution": "Add green peas for extra sweetness and protein.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 154,
+    "name": "Homestyle Aloo Matar Curry",
+    "cuisine": "Indian",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Comforting spiced potato and green pea curry in a fragrant cumin-tomato gravy.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "280 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Potato",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Green Peas",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Crack cumin seeds in oil and sauté onion and ginger until golden.",
+      "Add chopped tomatoes and spices; cook until thickened.",
+      "Toss in cubed potatoes and green peas with 1 cup water; simmer 15 minutes until tender."
+    ],
+    "stepTimers": [
+      240,
+      240,
+      900
+    ],
+    "substitution": "Stir in paneer cubes to turn this into Matar Paneer.",
+    "tastes": [
+      "savory",
+      "comfort",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 155,
+    "name": "Crispy Spiced Bhindi Masala (Okra Stir-Fry)",
+    "cuisine": "Indian",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Non-sticky pan-roasted okra sautéed with caramelized onions, tomatoes, cumin, and tangy chaat masala.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "210 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Okra",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Chaat Masala",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cooking Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Wash and thoroughly pat dry okra before slicing into rounds.",
+      "Sauté cumin seeds and sliced okra on medium-high heat for 8 minutes until crisp.",
+      "Add onion, turmeric, and chopped tomatoes; cook 6 minutes until fragrant.",
+      "Sprinkle chaat masala and serve hot with roti."
+    ],
+    "stepTimers": [
+      0,
+      480,
+      360,
+      0
+    ],
+    "substitution": "Use lemon juice instead of chaat masala for bright tang.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 156,
+    "name": "Punjabi Rajma Masala (Kidney Bean Curry)",
+    "cuisine": "Indian",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Velvety red kidney beans slow-simmered in a thick tomato, onion, ginger, and garam masala gravy.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "350 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Kidney Beans (Rajma)",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Basmati Rice",
+        "amount": 200,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Sauté onion, ginger, and garlic until deeply golden.",
+      "Cook crushed tomatoes with garam masala and cumin until glossy.",
+      "Add cooked kidney beans with broth; mash a few beans and simmer 15 minutes until creamy.",
+      "Serve piping hot over fluffy basmati rice."
+    ],
+    "stepTimers": [
+      300,
+      300,
+      900,
+      0
+    ],
+    "substitution": "Swap kidney beans with black beans or chickpeas.",
+    "tastes": [
+      "comfort",
+      "savory",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 157,
+    "name": "Smoky Kadai Paneer & Bell Peppers",
+    "cuisine": "Indian",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Golden seared paneer cubes and crunchy bell peppers tossed in a bold spiced tomato-onion masala.",
+    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&h=380&fit=crop&auto=format",
+    "cal": "380 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Kasuri Methi",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Pan-sear cubed paneer and chunked bell pepper until lightly blistered.",
+      "Sauté onion, garlic, and tomatoes with garam masala into a thick chunky gravy.",
+      "Fold in paneer, peppers, and crushed kasuri methi; simmer 4 minutes."
+    ],
+    "stepTimers": [
+      240,
+      420,
+      240
+    ],
+    "substitution": "Use extra-firm tofu for a vegan version.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 158,
+    "name": "Street-Style Mumbai Egg Bhurji",
+    "cuisine": "Indian",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Fluffy Indian masala scrambled eggs cooked with sizzling onions, tomatoes, green chilies, and coriander.",
+    "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&h=380&fit=crop&auto=format",
+    "cal": "290 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Green Chili",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Butter",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "Coriander",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Melt butter and sauté diced onion and green chili until translucent.",
+      "Add chopped tomatoes and turmeric; cook 2 minutes until softened.",
+      "Crack eggs directly into the pan and scramble briskly until soft and fluffy.",
+      "Top with fresh coriander and serve with buttered toast or pav bread."
+    ],
+    "stepTimers": [
+      180,
+      120,
+      180,
+      0
+    ],
+    "substitution": "Swap eggs with crumbled paneer or tofu for egg-free bhurji.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 159,
+    "name": "Roasted Broccoli & Garlic Parmesan Pasta",
+    "cuisine": "Italian",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Charred tender broccoli florets tossed with pasta, golden garlic olive oil, lemon zest, and parmesan.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Broccoli",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Pasta",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Boil pasta until al dente, blanching broccoli florets during the last 3 minutes.",
+      "Gently sizzle sliced garlic in olive oil until fragrant and pale gold.",
+      "Toss pasta, broccoli, pasta water, lemon juice, and grated parmesan until silky."
+    ],
+    "stepTimers": [
+      540,
+      120,
+      120
+    ],
+    "substitution": "Swap parmesan for nutritional yeast to make it vegan.",
+    "tastes": [
+      "savory",
+      "fresh",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 160,
+    "name": "Garlicky Zucchini & Mushroom Stir-Fry",
+    "cuisine": "Mediterranean",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Quick golden skillet of caramelized mushrooms and crisp-tender zucchini ribbons with garlic and herbs.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "190 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Zucchini",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Mushroom",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Thyme",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Sear sliced mushrooms in hot olive oil without crowding until deeply browned.",
+      "Add sliced zucchini, garlic, and thyme; sauté 4 minutes until crisp-tender.",
+      "Finish with a squeeze of fresh lemon and cracked black pepper."
+    ],
+    "stepTimers": [
+      300,
+      240,
+      0
+    ],
+    "substitution": "Add crumbled feta or parmesan on top for extra richness.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 161,
+    "name": "Sweet Potato & Black Bean Tacos",
+    "cuisine": "Mexican",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Dairy-free"
+    ],
+    "desc": "Caramelized spiced sweet potato cubes and smoky black beans topped with creamy avocado and lime.",
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=380&fit=crop&auto=format",
+    "cal": "380 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Sweet Potato",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Black Beans",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Tortilla",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Pan-roast small diced sweet potato with cumin, paprika, and oil for 14 minutes until golden.",
+      "Toss in drained black beans and warm through for 3 minutes.",
+      "Pile into warm tortillas with sliced avocado, lime juice, and fresh coriander."
+    ],
+    "stepTimers": [
+      840,
+      180,
+      60
+    ],
+    "substitution": "Use corn tortillas to keep this dish 100% gluten-free.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "sweet"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 162,
+    "name": "Mediterranean Quinoa & Avocado Power Bowl",
+    "cuisine": "Mediterranean",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Fluffy protein-packed quinoa layered with avocado, chickpeas, cucumber, cherry tomatoes, and lemon olive oil.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Quinoa",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1.5,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Rinse quinoa and simmer in salted water for 14 minutes until fluffy.",
+      "Dice cucumber, tomatoes, and avocado; toss with chickpeas, olive oil, and lemon.",
+      "Spoon toppings over warm or chilled quinoa and serve."
+    ],
+    "stepTimers": [
+      840,
+      120,
+      0
+    ],
+    "substitution": "Swap quinoa with couscous or cooked rice.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 163,
+    "name": "Warm Honey Cinnamon Oatmeal Bowl",
+    "cuisine": "American",
+    "time": "8 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Creamy stovetop rolled oats simmered with milk, fragrant cinnamon, and golden honey drizzle.",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
+    "cal": "310 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Oats",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Milk",
+        "amount": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Honey",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Combine oats, milk, and cinnamon in a small saucepan.",
+      "Simmer gently 5–6 minutes, stirring frequently until thick and creamy.",
+      "Swirl in honey and top with fresh fruit or nuts if desired."
+    ],
+    "stepTimers": [
+      0,
+      360,
+      0
+    ],
+    "substitution": "Use oat milk and maple syrup to make this 100% vegan.",
+    "tastes": [
+      "sweet",
+      "comfort",
+      "creamy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 164,
+    "name": "Crispy Golden French Toast",
+    "cuisine": "French",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Custard-soaked bread griddled in butter with warm cinnamon and drizzled with maple syrup.",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
+    "cal": "360 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Bread",
+        "amount": 4,
+        "unit": "slices"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Milk",
+        "amount": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Butter",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Maple Syrup",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Whisk eggs, milk, and cinnamon in a shallow dish.",
+      "Dip bread slices briefly on both sides to soak without falling apart.",
+      "Griddle in melted butter 2–3 minutes per side until crisp and golden brown.",
+      "Serve warm with maple syrup or honey."
+    ],
+    "stepTimers": [
+      60,
+      60,
+      300,
+      0
+    ],
+    "substitution": "Swap maple syrup with honey; use oat milk for dairy-free custard.",
+    "tastes": [
+      "sweet",
+      "comfort",
+      "creamy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 165,
+    "name": "Skillet Eggplant Parmesan",
+    "cuisine": "Italian",
+    "time": "25 min",
+    "difficulty": "Medium",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Golden seared eggplant rounds bubbling in garlicky tomato sauce under melted mozzarella and basil.",
+    "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Eggplant",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato Sauce",
+        "amount": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Mozzarella",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Basil",
+        "amount": 8,
+        "unit": "leaves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Slice eggplant into rounds, brush with olive oil, and sear until tender and browned.",
+      "Spoon garlicky tomato sauce over the eggplant right in the skillet.",
+      "Top with mozzarella and parmesan; cover 4 minutes until bubbly and melted.",
+      "Scatter fresh basil leaves on top and serve."
+    ],
+    "stepTimers": [
+      480,
+      120,
+      240,
+      0
+    ],
+    "substitution": "Use zucchini rounds if you don't have eggplant.",
+    "tastes": [
+      "savory",
+      "comfort",
+      "creamy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 166,
+    "name": "Pesto Mozzarella Caprese Sandwich",
+    "cuisine": "Italian",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Crisp toasted sourdough layered with fragrant basil pesto, ripe tomatoes, and gooey mozzarella.",
+    "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Sourdough Bread",
+        "amount": 4,
+        "unit": "slices"
+      },
+      {
+        "name": "Pesto",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Mozzarella",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Basil",
+        "amount": 6,
+        "unit": "leaves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Spread basil pesto generously onto bread slices.",
+      "Layer sliced mozzarella, juicy tomatoes, and fresh basil leaves.",
+      "Grill in a lightly oiled skillet 3 minutes per side until golden and melty."
+    ],
+    "stepTimers": [
+      60,
+      0,
+      360
+    ],
+    "substitution": "Use regular sliced bread or baguette if out of sourdough.",
+    "tastes": [
+      "fresh",
+      "savory",
+      "creamy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 167,
+    "name": "Grilled Halloumi & Roasted Zucchini Bowl",
+    "cuisine": "Mediterranean",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Golden squeaky seared halloumi paired with charred zucchini, tomatoes, olives, and lemon dressing.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Halloumi",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Zucchini",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Olives",
+        "amount": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sauté sliced zucchini in olive oil until lightly charred and tender.",
+      "Sear halloumi slices 2 minutes per side in a hot pan until crisp and golden.",
+      "Arrange with tomatoes and olives; drizzle with fresh lemon juice and olive oil."
+    ],
+    "stepTimers": [
+      360,
+      240,
+      0
+    ],
+    "substitution": "Swap halloumi with pan-seared paneer or feta.",
+    "tastes": [
+      "savory",
+      "fresh",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 168,
+    "name": "Creamy Ricotta & Spinach Penne",
+    "cuisine": "Italian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein"
+    ],
+    "desc": "Velvety lemon-garlic ricotta sauce coating penne pasta and tender wilted baby spinach.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Penne",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Ricotta",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Parmesan",
+        "amount": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cook penne until al dente, reserving 1/2 cup starchy pasta water.",
+      "Whisk ricotta with grated parmesan, minced garlic, lemon zest, and warm pasta water.",
+      "Toss hot penne and fresh spinach into the creamy ricotta sauce until wilted and glossy."
+    ],
+    "stepTimers": [
+      540,
+      60,
+      120
+    ],
+    "substitution": "Use cottage cheese/paneer blended with a splash of milk if out of ricotta.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 169,
+    "name": "Hearty Spiced Lentil & Carrot Soup",
+    "cuisine": "Middle Eastern",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Velvety golden red lentil and sweet carrot soup infused with cumin, garlic, and bright lemon.",
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=380&fit=crop&auto=format",
+    "cal": "290 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Lentils",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sauté diced onion, carrot, garlic, and cumin in olive oil for 5 minutes.",
+      "Add rinsed lentils and 3.5 cups water; simmer 18 minutes until completely tender.",
+      "Blend half or all of the soup until creamy, then brighten with fresh lemon juice."
+    ],
+    "stepTimers": [
+      300,
+      1080,
+      60
+    ],
+    "substitution": "Works with masoor dal, moong dal, or yellow split lentils.",
+    "tastes": [
+      "comfort",
+      "savory",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 170,
+    "name": "Spicy Sichuan Mapo Tofu",
+    "cuisine": "Chinese",
+    "time": "18 min",
+    "difficulty": "Medium",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Silky tofu cubes braised in a fiery, umami-packed garlic, ginger, chili, and soy sauce over rice.",
+    "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Scallion",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Red Chili",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cornstarch",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Rice",
+        "amount": 220,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Sauté minced garlic, ginger, scallion whites, and chili flakes in oil until red and fragrant.",
+      "Add soy sauce and 1/2 cup water; gently slide in cubed tofu and simmer 5 minutes.",
+      "Stir in cornstarch slurry to thicken into a glossy sauce; garnish with green scallions over rice."
+    ],
+    "stepTimers": [
+      120,
+      300,
+      120
+    ],
+    "substitution": "Add minced mushrooms or ground pork for extra depth.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 171,
+    "name": "Crispy Tofu & Broccoli Teriyaki Bowl",
+    "cuisine": "Japanese",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Golden pan-crisped tofu and tender broccoli glazed in sticky ginger-soy teriyaki over rice.",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Maple Syrup",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Cornstarch",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Toss pressed tofu cubes with cornstarch and pan-fry until crispy on all sides.",
+      "Stir-fry broccoli florets until bright green and tender-crisp.",
+      "Pour mixed soy sauce, maple syrup, and ginger into the pan and glaze for 2 minutes; serve over rice."
+    ],
+    "stepTimers": [
+      420,
+      240,
+      120
+    ],
+    "substitution": "Use honey instead of maple syrup if not strictly vegan.",
+    "tastes": [
+      "sweet",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 172,
+    "name": "Lemon Herb Asparagus & Poached Eggs",
+    "cuisine": "European",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Tender pan-charred asparagus spears crowned with runny eggs, shaved parmesan, and lemon zest.",
+    "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&h=380&fit=crop&auto=format",
+    "cal": "270 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Asparagus",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Butter",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Parmesan",
+        "amount": 25,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Trim woody ends from asparagus and sauté in butter with garlic for 4 minutes.",
+      "Poach or fry eggs until whites are set and yolks stay runny.",
+      "Plate eggs over asparagus, squeeze fresh lemon, and top with parmesan."
+    ],
+    "stepTimers": [
+      240,
+      240,
+      0
+    ],
+    "substitution": "Serve over toasted sourdough for a heartier brunch.",
+    "tastes": [
+      "fresh",
+      "savory",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 173,
+    "name": "Beetroot, Feta & Mint Fresh Salad",
+    "cuisine": "Mediterranean",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Vibrant earthy beetroot tossed with creamy salty feta, cool mint, lemon, and balsamic drizzle.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "240 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Beetroot",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Feta Cheese",
+        "amount": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Mint",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Balsamic Vinegar",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Spinach",
+        "amount": 60,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Slice cooked or roasted beetroot into bite-sized wedges.",
+      "Toss fresh spinach and beetroot with olive oil and balsamic vinegar.",
+      "Crumble feta cheese and torn mint leaves over the top and serve."
+    ],
+    "stepTimers": [
+      60,
+      60,
+      0
+    ],
+    "substitution": "Swap balsamic vinegar with fresh lemon juice.",
+    "tastes": [
+      "fresh",
+      "sweet",
+      "tangy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 174,
+    "name": "Moroccan Chickpea & Sweet Potato Stew",
+    "cuisine": "Middle Eastern",
+    "time": "28 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Warming spiced stew of tender sweet potatoes, chickpeas, tomatoes, spinach, and aromatic cinnamon-cumin.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "360 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Sweet Potato",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Sauté onion, garlic, cumin, and cinnamon in olive oil until aromatic.",
+      "Add cubed sweet potato, chickpeas, tomatoes, and 1 cup water; simmer 18 minutes.",
+      "Fold in spinach until wilted and serve warm with couscous or bread."
+    ],
+    "stepTimers": [
+      240,
+      1080,
+      120
+    ],
+    "substitution": "Swap spinach with kale or swiss chard.",
+    "tastes": [
+      "comfort",
+      "spicy",
+      "sweet"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 175,
+    "name": "Cauliflower Garlic Egg Fried Rice",
+    "cuisine": "East Asian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Low-carb riced cauliflower wok-fried with scrambled eggs, peas, carrots, garlic, and toasted sesame.",
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&h=380&fit=crop&auto=format",
+    "cal": "260 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Cauliflower",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Carrot",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Green Peas",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Pulse or finely grate cauliflower into rice-sized grains.",
+      "Scramble eggs in a hot wok and set aside; stir-fry diced carrot, peas, and garlic.",
+      "Toss in cauliflower rice and cook 4 minutes; finish with eggs, soy sauce, and sesame oil."
+    ],
+    "stepTimers": [
+      120,
+      240,
+      240
+    ],
+    "substitution": "Use tamari instead of soy sauce to make it gluten-free.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 176,
+    "name": "Creamy Mushroom & Spinach Quesadillas",
+    "cuisine": "Mexican",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Golden griddled tortillas oozing with garlicky sautéed mushrooms, wilted spinach, and melted cheese.",
+    "image": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tortilla",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Mushroom",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cheese",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Butter",
+        "amount": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Sauté sliced mushrooms and garlic in a little butter until browned; wilt in spinach.",
+      "Layer filling and shredded cheese onto tortillas and fold in half.",
+      "Toast in skillet 2–3 minutes per side until crisp and melted."
+    ],
+    "stepTimers": [
+      300,
+      0,
+      300
+    ],
+    "substitution": "Add black beans or jalapeños for extra protein and heat.",
+    "tastes": [
+      "savory",
+      "creamy",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 177,
+    "name": "Indian Soya Chunks Masala Pulao",
+    "cuisine": "Indian",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Protein-packed one-pot basmati rice cooked with juicy spiced soya chunks, onions, peas, and garam masala.",
+    "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Soya Chunks",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Basmati Rice",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Green Peas",
+        "amount": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Soak soya chunks in hot water 10 minutes, then squeeze dry.",
+      "Sauté cumin seeds, sliced onion, tomatoes, and garam masala.",
+      "Add soya chunks, peas, soaked rice, and 2 cups water; simmer covered 14 minutes."
+    ],
+    "stepTimers": [
+      600,
+      240,
+      840
+    ],
+    "substitution": "Swap soya chunks with paneer or chickpeas.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 178,
+    "name": "South Indian Moong Dal Khichdi",
+    "cuisine": "Indian",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Soothing one-pot porridge of yellow moong dal and rice tempered with ghee, cumin, ginger, and turmeric.",
+    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Moong Dal",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Ghee",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Rinse moong dal and rice together until water runs clear.",
+      "Temper cumin seeds and grated ginger in ghee; add turmeric, dal, and rice.",
+      "Pour in 3.5 cups water and simmer gently 18 minutes until soft and creamy."
+    ],
+    "stepTimers": [
+      60,
+      120,
+      1080
+    ],
+    "substitution": "Use cooking oil instead of ghee for a 100% vegan bowl.",
+    "tastes": [
+      "comfort",
+      "savory"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 179,
+    "name": "Creamy Garlic Parmesan Fettuccine",
+    "cuisine": "Italian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Indulgent 15-minute butter, garlic, heavy cream, and parmesan pasta coated in silky sauce.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "510 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Heavy Cream",
+        "amount": 120,
+        "unit": "ml"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Boil pasta until al dente, saving 1/2 cup cooking water.",
+      "Gently sauté minced garlic in butter for 1 minute; pour in heavy cream and simmer 3 minutes.",
+      "Whisk in parmesan off heat, toss in hot pasta and parsley, and serve immediately."
+    ],
+    "stepTimers": [
+      540,
+      240,
+      60
+    ],
+    "substitution": "Toss in seared chicken breast or broccoli florets for a complete meal.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 180,
+    "name": "Roasted Carrot & Ginger Velvety Soup",
+    "cuisine": "Continental",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Silky vibrant soup of sweet carrots, warming fresh ginger, onion, garlic, and creamy coconut milk.",
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=380&fit=crop&auto=format",
+    "cal": "240 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Carrot",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Coconut Milk",
+        "amount": 120,
+        "unit": "ml"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sauté chopped onion, garlic, ginger, and sliced carrots in olive oil for 6 minutes.",
+      "Add 2.5 cups water and simmer 15 minutes until carrots are fork-tender.",
+      "Blend until velvety smooth, swirl in coconut milk, and season with black pepper."
+    ],
+    "stepTimers": [
+      360,
+      900,
+      60
+    ],
+    "substitution": "Use heavy cream or milk in place of coconut milk.",
+    "tastes": [
+      "sweet",
+      "comfort",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 181,
+    "name": "Spicy Korean Gochujang Udon Stir-Fry",
+    "cuisine": "Korean",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Dairy-free"
+    ],
+    "desc": "Chewy thick udon noodles tossed in fiery-sweet gochujang, garlic, cabbage, bok choy, and sesame.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "420 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Udon Noodles",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Gochujang",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Bok Choy",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Scallion",
+        "amount": 2,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Whisk gochujang, soy sauce, sesame oil, and 2 tbsp warm water into a smooth sauce.",
+      "Stir-fry garlic and bok choy for 3 minutes until crisp-tender.",
+      "Add udon noodles and sauce; toss over high heat 3 minutes until coated and glossy.",
+      "Top with sliced scallions and serve hot."
+    ],
+    "stepTimers": [
+      60,
+      180,
+      180,
+      0
+    ],
+    "substitution": "Top with a fried egg or crispy tofu for added protein.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 182,
+    "name": "Middle Eastern Warm Couscous & Roasted Veggie Salad",
+    "cuisine": "Middle Eastern",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Dairy-free"
+    ],
+    "desc": "Fluffy za'atar-scented couscous tossed with zucchini, bell pepper, chickpeas, lemon, and parsley.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "360 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Couscous",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Zucchini",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Pour boiling water over couscous, cover 5 minutes, and fluff with a fork.",
+      "Sauté diced zucchini, bell pepper, and chickpeas in olive oil for 6 minutes.",
+      "Toss veggies into warm couscous with lemon juice, olive oil, and fresh parsley."
+    ],
+    "stepTimers": [
+      300,
+      360,
+      60
+    ],
+    "substitution": "Swap couscous with quinoa for a gluten-free version.",
+    "tastes": [
+      "fresh",
+      "savory",
+      "tangy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 183,
+    "name": "Crispy Kale & White Bean Garlic Skillet",
+    "cuisine": "Mediterranean",
+    "time": "14 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Hearty creamy cannellini beans simmered with crisp garlicky kale, chili flakes, lemon, and olive oil.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "310 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Kale",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Cannellini Beans",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Red Chili",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Gently sizzle sliced garlic and chili flakes in olive oil until fragrant.",
+      "Add destemmed chopped kale and sauté 4 minutes until tender and bright.",
+      "Fold in cannellini beans with a splash of water; simmer 4 minutes and finish with lemon."
+    ],
+    "stepTimers": [
+      90,
+      240,
+      240
+    ],
+    "substitution": "Use spinach or chickpeas if out of kale or cannellini beans.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 184,
+    "name": "Quick Crispy Edamame & Scallion Rice",
+    "cuisine": "Japanese",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Fragrant sesame-garlic fried rice packed with bright green edamame, scallions, and soy sauce.",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&h=380&fit=crop&auto=format",
+    "cal": "360 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Edamame",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Scallion",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sauté garlic and scallion whites in sesame oil for 1 minute.",
+      "Add shelled edamame and cold cooked rice; stir-fry 5 minutes until lightly toasted.",
+      "Splash with soy sauce, toss with green scallions, and serve."
+    ],
+    "stepTimers": [
+      60,
+      300,
+      60
+    ],
+    "substitution": "Use tamari instead of soy sauce for gluten-free.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 185,
+    "name": "Thai Green Curry with Tofu & Broccoli",
+    "cuisine": "Thai",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Lush coconut curry packed with golden tofu, broccoli, bell pepper, basil, and zesty lime.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tofu",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut Milk",
+        "amount": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Basil",
+        "amount": 0.5,
+        "unit": "cup"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Pan-sear tofu cubes until golden; sauté ginger, broccoli, and bell pepper.",
+      "Pour in coconut milk and green chili/curry aromatics; simmer 8 minutes.",
+      "Finish with fresh basil leaves and lime juice; serve over jasmine rice."
+    ],
+    "stepTimers": [
+      300,
+      480,
+      60
+    ],
+    "substitution": "Swap tofu for chicken breast or shrimp if desired.",
+    "tastes": [
+      "spicy",
+      "creamy",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 186,
+    "name": "Classic Indian Curd & Cucumber Raita Bowl with Paratha",
+    "cuisine": "Indian",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Cooling spiced yogurt raita with crisp grated cucumber, toasted cumin, mint, and warm flaky paratha.",
+    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Paratha",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Mint",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Coriander",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Whisk yogurt until smooth; fold in grated cucumber, chopped mint, coriander, and roasted cumin.",
+      "Crisp parathas on a hot griddle 2 minutes per side until flaky.",
+      "Serve warm parathas alongside the chilled spiced raita."
+    ],
+    "stepTimers": [
+      120,
+      240,
+      0
+    ],
+    "substitution": "Serve with roti or naan if out of paratha.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "creamy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 187,
+    "name": "Loaded Chicken & Black Bean Burrito Bowl",
+    "cuisine": "Mexican",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Zesty lime rice topped with spiced chicken, black beans, sweet corn, avocado, and cheddar.",
+    "image": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=600&h=380&fit=crop&auto=format",
+    "cal": "490 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Black Beans",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Sweet Corn",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cheese",
+        "amount": 40,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Season and sear diced chicken with cumin and paprika until cooked through.",
+      "Warm black beans and sweet corn in the skillet with a squeeze of lime.",
+      "Assemble bowls with lime rice, chicken, beans, corn, sliced avocado, and cheese."
+    ],
+    "stepTimers": [
+      360,
+      180,
+      60
+    ],
+    "substitution": "Omit cheese for dairy-free, or swap chicken for grilled tofu.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 188,
+    "name": "Mediterranean Tuna & Chickpea Lemon Salad",
+    "cuisine": "Mediterranean",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "No-cook protein powerhouse tossing flaky tuna, chickpeas, cucumber, tomatoes, olives, and lemon olive oil.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tuna",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Olives",
+        "amount": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Drain tuna and chickpeas; dice cucumber and halve cherry tomatoes.",
+      "Whisk olive oil, lemon juice, Dijon or oregano, salt, and black pepper.",
+      "Gently fold everything together with olives and serve chilled."
+    ],
+    "stepTimers": [
+      120,
+      60,
+      0
+    ],
+    "substitution": "Swap tuna with flaked cooked salmon or white beans.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "savory"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 189,
+    "name": "Classic Creamy Tomato Basil Pasta",
+    "cuisine": "Italian",
+    "time": "16 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Glossy pink tomato-cream sauce scented with garlic and sweet basil clinging to tender pasta.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "440 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Tomato Sauce",
+        "amount": 220,
+        "unit": "ml"
+      },
+      {
+        "name": "Heavy Cream",
+        "amount": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Basil",
+        "amount": 10,
+        "unit": "leaves"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 40,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Boil pasta until al dente.",
+      "Sauté garlic in olive oil, pour in tomato sauce, and simmer 5 minutes.",
+      "Lower heat, stir in heavy cream and parmesan, then toss with pasta and torn basil."
+    ],
+    "stepTimers": [
+      540,
+      300,
+      120
+    ],
+    "substitution": "Use coconut cream for a rich dairy-free pink sauce.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 190,
+    "name": "Quick Shrimp & Egg Fried Rice",
+    "cuisine": "Chinese",
+    "time": "14 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Wok-seared shrimp, fluffy scrambled eggs, peas, garlic, and scallions tossed with golden fried rice.",
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&h=380&fit=crop&auto=format",
+    "cal": "410 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Shrimp",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Scallion",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Sear shrimp with garlic on high heat for 2 minutes until pink; set aside.",
+      "Scramble eggs in the wok, add cold rice, and stir-fry briskly for 4 minutes.",
+      "Return shrimp, drizzle soy sauce and sesame oil, toss with scallions, and serve."
+    ],
+    "stepTimers": [
+      120,
+      240,
+      60
+    ],
+    "substitution": "Use tamari to make this dish gluten-free.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 191,
+    "name": "Spicy Mexican Ground Beef Tacos",
+    "cuisine": "Mexican",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Juicy cumin-paprika seasoned ground beef tucked into warm tortillas with tomatoes, cheese, and lime.",
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=380&fit=crop&auto=format",
+    "cal": "450 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ground Beef",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Tortilla",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Cheddar Cheese",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Paprika",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Brown ground beef with diced onion, paprika, cumin, and chili powder.",
+      "Warm tortillas on a dry skillet.",
+      "Fill tortillas with spiced beef, diced tomatoes, shredded cheddar, and fresh lime."
+    ],
+    "stepTimers": [
+      420,
+      60,
+      0
+    ],
+    "substitution": "Use corn tortillas for gluten-free or ground chicken for lighter tacos.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 192,
+    "name": "Creamy Leek & Potato Comfort Soup",
+    "cuisine": "French",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Classic French potage of sweet butter-softened leeks, velvety potatoes, garlic, and a swirl of cream.",
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&h=380&fit=crop&auto=format",
+    "cal": "310 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Leek",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Potato",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Milk",
+        "amount": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Thyme",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Melt butter and gently sweat washed sliced leeks and garlic for 6 minutes without browning.",
+      "Add cubed potatoes, thyme, and 2.5 cups water; simmer 15 minutes until soft.",
+      "Blend until silky smooth, stir in warm milk, and season with black pepper."
+    ],
+    "stepTimers": [
+      360,
+      900,
+      60
+    ],
+    "substitution": "Swap butter and milk for olive oil and oat milk for a vegan soup.",
+    "tastes": [
+      "creamy",
+      "comfort",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 193,
+    "name": "South Indian Curried Chickpea & Spinach Rice",
+    "cuisine": "Indian",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Fragrant basmati rice tossed with mustard-tempered chickpeas, wilted spinach, garlic, and lemon.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "370 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Basmati Rice",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Curry Leaves",
+        "amount": 8,
+        "unit": "leaves"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Pop mustard seeds and curry leaves in warm oil; sauté garlic.",
+      "Toss in chickpeas and turmeric for 3 minutes, then wilt in spinach.",
+      "Fold in cooked basmati rice and finish with bright fresh lemon juice."
+    ],
+    "stepTimers": [
+      90,
+      240,
+      120
+    ],
+    "substitution": "Use leftover white or brown rice for an instant 10-minute meal.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 194,
+    "name": "Garlic Butter Naan Pizza with Paneer & Peppers",
+    "cuisine": "Indian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "High-protein"
+    ],
+    "desc": "Crisp skillet naan topped with spiced tomato sauce, paneer cubes, bell peppers, and bubbly mozzarella.",
+    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&h=380&fit=crop&auto=format",
+    "cal": "440 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Naan",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Paneer",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Mozzarella",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Tomato Sauce",
+        "amount": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Spread tomato sauce over naan flatbreads.",
+      "Top with diced spiced paneer, sliced bell pepper, onion, and mozzarella.",
+      "Bake or cook in a covered skillet 8 minutes until crisp and bubbling."
+    ],
+    "stepTimers": [
+      60,
+      0,
+      480
+    ],
+    "substitution": "Use pita bread or tortilla if out of naan.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 195,
+    "name": "Mediterranean Chicken Shawarma Pita Wrap",
+    "cuisine": "Lebanese",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein"
+    ],
+    "desc": "Cumin-paprika charred chicken strips stuffed in warm pita with cucumber, tomatoes, and garlic yogurt sauce.",
+    "image": "https://images.unsplash.com/photo-1577906096429-f73c2c312435?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Thigh",
+        "amount": 260,
+        "unit": "g"
+      },
+      {
+        "name": "Pita Bread",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Yogurt",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Marinate sliced chicken with cumin, paprika, garlic, lemon, and olive oil; sear until charred.",
+      "Stir yogurt with grated garlic and a squeeze of lemon for quick shawarma sauce.",
+      "Stuff warm pita bread with chicken, diced cucumber, tomatoes, and garlic sauce."
+    ],
+    "stepTimers": [
+      480,
+      60,
+      60
+    ],
+    "substitution": "Swap yogurt with tahini sauce for dairy-free.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 196,
+    "name": "Crispy Tempeh & Peanut Rice Noodle Bowl",
+    "cuisine": "East Asian",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Golden seared tempeh over rice vermicelli with crunchy cucumber, carrots, lime, and savory soy glaze.",
+    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&h=380&fit=crop&auto=format",
+    "cal": "420 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Tempeh",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Rice Vermicelli",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      }
+    ],
+    "steps": [
+      "Soak rice vermicelli in hot water until tender; drain and rinse.",
+      "Pan-fry sliced tempeh until crisp and golden, then glaze with soy sauce and garlic.",
+      "Assemble bowls with noodles, crisp tempeh, julienned cucumber, carrots, and lime."
+    ],
+    "stepTimers": [
+      240,
+      360,
+      60
+    ],
+    "substitution": "Use tamari for gluten-free or firm tofu instead of tempeh.",
+    "tastes": [
+      "savory",
+      "tangy",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 197,
+    "name": "Golden Crispy Plantain & Black Bean Bowl",
+    "cuisine": "Latin American",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Caramelized sweet pan-fried plantains paired with garlicky black beans, rice, avocado, and lime.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Plantain",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Black Beans",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Slice ripe plantain diagonally and pan-fry in oil 3 minutes per side until caramelized.",
+      "Simmer black beans with garlic, cumin, and a splash of water for 5 minutes.",
+      "Serve over warm rice with sliced avocado and fresh lime."
+    ],
+    "stepTimers": [
+      360,
+      300,
+      0
+    ],
+    "substitution": "Swap plantain with roasted sweet potato cubes.",
+    "tastes": [
+      "sweet",
+      "savory",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 198,
+    "name": "Japanese Miso Butter Mushroom Pasta",
+    "cuisine": "Japanese",
+    "time": "16 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Deeply umami fusion spaghetti glossed in melted butter, white miso paste, sautéed mushrooms, and scallions.",
+    "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281048?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Spaghetti",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Mushroom",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Miso Paste",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Butter",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Scallion",
+        "amount": 2,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Boil spaghetti until al dente, reserving 1/2 cup cooking water.",
+      "Sauté sliced mushrooms and garlic in half the butter until deeply golden.",
+      "Whisk miso paste with remaining butter and warm pasta water; toss with spaghetti and scallions."
+    ],
+    "stepTimers": [
+      540,
+      300,
+      120
+    ],
+    "substitution": "Use olive oil instead of butter for a vegan umami pasta.",
+    "tastes": [
+      "savory",
+      "creamy",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 199,
+    "name": "Creamy Tahini Roasted Cauliflower Bowl",
+    "cuisine": "Middle Eastern",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Caramelized spiced cauliflower and crispy chickpeas drizzled with silky lemon-garlic tahini sauce.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "380 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Cauliflower",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Chickpeas",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Tahini",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Roast or pan-char cauliflower florets and chickpeas with olive oil and cumin 16 minutes.",
+      "Whisk tahini, lemon juice, grated garlic, and warm water until pourable and silky.",
+      "Pile roasted cauliflower and chickpeas in bowls and generously drizzle tahini sauce."
+    ],
+    "stepTimers": [
+      960,
+      60,
+      0
+    ],
+    "substitution": "Swap tahini with Greek yogurt garlic sauce if preferred.",
+    "tastes": [
+      "savory",
+      "creamy",
+      "tangy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 200,
+    "name": "South Indian Toor Dal Sambar",
+    "cuisine": "Indian",
+    "time": "28 min",
+    "difficulty": "Medium",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Aromatic South Indian lentil and vegetable stew flavored with sambar powder, mustard seeds, and curry leaves.",
+    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&h=380&fit=crop&auto=format",
+    "cal": "290 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Toor Dal",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Sambar Powder",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Mustard Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Curry Leaves",
+        "amount": 10,
+        "unit": "leaves"
+      }
+    ],
+    "steps": [
+      "Simmer rinsed toor dal with turmeric until completely soft and mashable.",
+      "Cook chopped carrot, onion, tomatoes, and sambar powder until tender; combine with dal.",
+      "Temper mustard seeds and curry leaves in hot oil and pour sizzling over the sambar."
+    ],
+    "stepTimers": [
+      960,
+      420,
+      90
+    ],
+    "substitution": "Use yellow lentils (masoor or moong) if out of toor dal.",
+    "tastes": [
+      "tangy",
+      "spicy",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 201,
+    "name": "Spanish Garlic Butter Prawns (Gambas al Ajillo)",
+    "cuisine": "Spanish",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Tapas-bar classic of juicy prawns sizzling in fragrant garlic-infused olive oil with paprika and chili.",
+    "image": "https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=600&h=380&fit=crop&auto=format",
+    "cal": "310 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Prawns",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 6,
+        "unit": "cloves"
+      },
+      {
+        "name": "Red Chili",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Paprika",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Warm olive oil over medium heat and sizzle thinly sliced garlic and red chili 1 minute.",
+      "Add prawns and smoked paprika; cook briskly 2–3 minutes until pink and curled.",
+      "Scatter chopped parsley and serve bubbling hot with crusty baguette."
+    ],
+    "stepTimers": [
+      60,
+      180,
+      0
+    ],
+    "substitution": "Use shrimp or sliced mushrooms for a tapas variation.",
+    "tastes": [
+      "spicy",
+      "savory"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 202,
+    "name": "Quick Punjabi Besan & Spinach Pancakes (Palak Chilla)",
+    "cuisine": "Indian",
+    "time": "14 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Savory golden chickpea-flour crepes loaded with chopped spinach, onions, ginger, and cumin.",
+    "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=380&fit=crop&auto=format",
+    "cal": "280 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Besan",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Green Chili",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Whisk besan with water, cumin, turmeric, salt, ginger, onion, chili, and chopped spinach into a smooth batter.",
+      "Ladle onto a lightly oiled hot skillet and spread thinly.",
+      "Cook 2–3 minutes per side until crisp and golden brown."
+    ],
+    "stepTimers": [
+      120,
+      60,
+      300
+    ],
+    "substitution": "Serve with yogurt or mint chutney.",
+    "tastes": [
+      "savory",
+      "spicy",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 203,
+    "name": "Crispy Potato & Cheese Rosti",
+    "cuisine": "European",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Golden lacy skillet potato pancake layered with melted cheddar, onion, and butter.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "360 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Potato",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "name": "Cheddar Cheese",
+        "amount": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Black Pepper",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Grate potatoes coarsely and squeeze out excess moisture in a clean towel.",
+      "Toss with finely grated onion, cheddar cheese, salt, and pepper.",
+      "Press flat into a buttered skillet and pan-fry 6 minutes per side until deeply golden and crisp."
+    ],
+    "stepTimers": [
+      180,
+      60,
+      720
+    ],
+    "substitution": "Top with a fried egg or sour cream.",
+    "tastes": [
+      "savory",
+      "comfort"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 204,
+    "name": "Balsamic Glazed Mushroom & Spinach Bruschetta",
+    "cuisine": "Italian",
+    "time": "14 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Dairy-free"
+    ],
+    "desc": "Crisp garlicky baguette slices topped with caramelized balsamic mushrooms and wilted spinach.",
+    "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600&h=380&fit=crop&auto=format",
+    "cal": "290 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Baguette",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Mushroom",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Balsamic Vinegar",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Toast sliced baguette brushed with olive oil until crisp and rub with a cut garlic clove.",
+      "Sauté sliced mushrooms until golden, then glaze with balsamic vinegar and fold in spinach.",
+      "Pile warm balsamic mushrooms onto crisp bread and serve immediately."
+    ],
+    "stepTimers": [
+      240,
+      360,
+      0
+    ],
+    "substitution": "Use sourdough or regular sliced bread if out of baguette.",
+    "tastes": [
+      "savory",
+      "tangy",
+      "fresh"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 205,
+    "name": "Thai Lemongrass Chicken & Rice Noodle Soup",
+    "cuisine": "Thai",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Aromatic lemongrass and ginger coconut broth brimming with tender chicken, rice noodles, and lime.",
+    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&h=380&fit=crop&auto=format",
+    "cal": "420 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Rice Vermicelli",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Coconut Milk",
+        "amount": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Lemongrass",
+        "amount": 1,
+        "unit": "stalk"
+      },
+      {
+        "name": "Ginger",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Coriander",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Simmer bruised lemongrass and sliced ginger in 2 cups water for 6 minutes.",
+      "Add coconut milk and thinly sliced chicken; poach gently 6 minutes until cooked.",
+      "Toss in soaked rice noodles, squeeze in fresh lime, and top with coriander."
+    ],
+    "stepTimers": [
+      360,
+      360,
+      120
+    ],
+    "substitution": "Use fish sauce or tamari to deepen umami.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 206,
+    "name": "Crispy Garlic Smashed Potatoes with Yogurt Dill Dip",
+    "cuisine": "Greek",
+    "time": "25 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Fluffy-inside, crackly-outside smashed potatoes drizzled with garlic olive oil alongside cool dill yogurt.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "330 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Potato",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Yogurt",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Dill",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Olive Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lemon",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Boil small potatoes 12 minutes until tender, drain, and smash flat on a pan.",
+      "Pan-crisp smashed potatoes in garlic olive oil until deeply golden on both sides.",
+      "Whisk yogurt with chopped dill, lemon juice, and salt; serve alongside hot potatoes."
+    ],
+    "stepTimers": [
+      720,
+      480,
+      60
+    ],
+    "substitution": "Use sour cream or mint if out of yogurt or dill.",
+    "tastes": [
+      "savory",
+      "fresh",
+      "creamy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 207,
+    "name": "One-Pan Creamy Dijon Mustard Chicken",
+    "cuisine": "French",
+    "time": "22 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Golden pan-seared chicken nestled in a velvety French Dijon mustard, garlic, and thyme cream sauce.",
+    "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?w=600&h=380&fit=crop&auto=format",
+    "cal": "420 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Dijon Mustard",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Heavy Cream",
+        "amount": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Thyme",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Butter",
+        "amount": 20,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Sear seasoned chicken breasts in butter 5 minutes per side; set aside.",
+      "Sauté garlic and thyme, whisk in Dijon mustard and heavy cream, and simmer 4 minutes.",
+      "Return chicken to the skillet, coat in glossy mustard sauce, and serve."
+    ],
+    "stepTimers": [
+      600,
+      240,
+      120
+    ],
+    "substitution": "Serve over mashed potatoes, rice, or green beans.",
+    "tastes": [
+      "creamy",
+      "tangy",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 208,
+    "name": "South Indian Upma (Savory Semolina Breakfast)",
+    "cuisine": "Indian",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Dairy-free",
+      "Gluten-free"
+    ],
+    "desc": "Fluffy roasted semolina tempered with mustard seeds, curry leaves, onion, carrots, green peas, and lemon.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "300 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Semolina (Sooji)",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Carrot",
+        "amount": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Green Peas",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Mustard Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Curry Leaves",
+        "amount": 8,
+        "unit": "leaves"
+      },
+      {
+        "name": "Green Chili",
+        "amount": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Dry-roast semolina 3 minutes until fragrant; set aside.",
+      "Pop mustard seeds and curry leaves in oil; sauté onion, chili, carrot, and peas.",
+      "Add 2.5 cups boiling water, slowly rain in semolina while stirring, and steam covered 4 minutes."
+    ],
+    "stepTimers": [
+      180,
+      240,
+      240
+    ],
+    "substitution": "Finish with a drizzle of ghee and roasted cashews if desired.",
+    "tastes": [
+      "savory",
+      "comfort",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 209,
+    "name": "Crispy Hoisin Glazed Tofu & Bok Choy Noodles",
+    "cuisine": "Chinese",
+    "time": "16 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Dairy-free"
+    ],
+    "desc": "Sticky sweet-savory hoisin noodles tossed with crispy tofu, tender bok choy, garlic, and sesame.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&h=380&fit=crop&auto=format",
+    "cal": "430 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Noodles",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Tofu",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Bok Choy",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Hoisin Sauce",
+        "amount": 2.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Boil noodles until tender; drain.",
+      "Pan-fry tofu cubes until golden, then toss in bok choy and garlic for 3 minutes.",
+      "Add noodles, hoisin sauce, and sesame oil; toss briskly until glossy."
+    ],
+    "stepTimers": [
+      300,
+      360,
+      120
+    ],
+    "substitution": "Swap hoisin sauce with soy sauce + honey.",
+    "tastes": [
+      "sweet",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 210,
+    "name": "Spicy Sriracha Honey Salmon Rice Bowl",
+    "cuisine": "East Asian",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Flaky sriracha-honey glazed salmon chunks piled over warm rice with creamy avocado and crisp cucumber.",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=380&fit=crop&auto=format",
+    "cal": "480 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Salmon",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Rice",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cucumber",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Sriracha",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Honey",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Lime",
+        "amount": 0.5,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Cube salmon and pan-sear 4 minutes until crisp on the edges.",
+      "Toss salmon with sriracha and honey for 1 minute until sticky and glossy.",
+      "Serve over rice with sliced avocado, crisp cucumber, and fresh lime."
+    ],
+    "stepTimers": [
+      240,
+      60,
+      0
+    ],
+    "substitution": "Use crispy tofu or shrimp in place of salmon.",
+    "tastes": [
+      "spicy",
+      "sweet",
+      "fresh"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 211,
+    "name": "Garlic Butter Calamari & Lemon Parsley Skillet",
+    "cuisine": "Mediterranean",
+    "time": "10 min",
+    "difficulty": "Medium",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Flash-seared tender calamari rings tossed in sizzling garlic butter, red chili, lemon, and parsley.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "280 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Calamari",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Butter",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Lemon",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Parsley",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Red Chili",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Pat calamari rings completely dry and heat a wide skillet until very hot.",
+      "Sear calamari in butter with garlic and chili for 90 seconds—do not overcook.",
+      "Squeeze lemon juice over top, scatter parsley, and serve immediately."
+    ],
+    "stepTimers": [
+      0,
+      90,
+      0
+    ],
+    "substitution": "Use olive oil instead of butter for dairy-free.",
+    "tastes": [
+      "savory",
+      "tangy",
+      "fresh"
+    ],
+    "effort": "chef"
+  },
+  {
+    "id": 212,
+    "name": "Classic Tomato, Egg & Scallion Ramen",
+    "cuisine": "Japanese",
+    "time": "12 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Upgraded late-night ramen simmered in garlicky tomato-soy broth topped with a jammy egg and scallions.",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&h=380&fit=crop&auto=format",
+    "cal": "390 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ramen Noodles",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Scallion",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Soy Sauce",
+        "amount": 1.5,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Sauté garlic and chopped tomatoes in sesame oil until jammy.",
+      "Add 2.5 cups water and soy sauce; boil ramen noodles 3 minutes.",
+      "Drop eggs in gently to poach 2 minutes and finish with sliced scallions."
+    ],
+    "stepTimers": [
+      180,
+      180,
+      120
+    ],
+    "substitution": "Stir in a spoonful of miso paste or chili oil for extra punch.",
+    "tastes": [
+      "comfort",
+      "savory",
+      "tangy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 213,
+    "name": "Zesty Avocado, Corn & Cotija Salad",
+    "cuisine": "Mexican",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Charred sweet corn tossed with creamy avocado, tomatoes, jalapeño, lime, coriander, and crumbly cotija.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "310 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Sweet Corn",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Avocado",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Cotija Cheese",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Jalapeño",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Lime",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Coriander",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Blister sweet corn in a hot skillet for 4 minutes until lightly charred.",
+      "Toss cooled corn with diced avocado, tomatoes, minced jalapeño, coriander, and lime.",
+      "Crumble cotija cheese over the top and serve immediately."
+    ],
+    "stepTimers": [
+      240,
+      60,
+      0
+    ],
+    "substitution": "Use feta cheese if out of cotija.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "spicy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 214,
+    "name": "Homestyle Indian Masoor Dal Tadka",
+    "cuisine": "Indian",
+    "time": "20 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Fast-cooking red lentils infused with a sizzling cumin, garlic, ginger, and red chili tempering.",
+    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&h=380&fit=crop&auto=format",
+    "cal": "290 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Masoor Dal",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 4,
+        "unit": "cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Red Chili",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cooking Oil",
+        "amount": 1.5,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Simmer rinsed masoor dal with turmeric, chopped tomato, and water for 14 minutes until creamy.",
+      "Sizzle cumin seeds, sliced garlic, and red chili in hot oil for 45 seconds.",
+      "Pour fragrant tadka over the dal and serve with steamed rice or roti."
+    ],
+    "stepTimers": [
+      840,
+      45,
+      0
+    ],
+    "substitution": "Use ghee instead of oil for classic North Indian aroma.",
+    "tastes": [
+      "comfort",
+      "savory",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 215,
+    "name": "Crispy Garlic Butter Roti Quesadilla",
+    "cuisine": "Indian",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian"
+    ],
+    "desc": "Leftover whole-wheat rotis crisped in butter with melted cheese, spiced onions, tomatoes, and green chili.",
+    "image": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?w=600&h=380&fit=crop&auto=format",
+    "cal": "360 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Roti",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Cheese",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 0.5,
+        "unit": ""
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Green Chili",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Butter",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Chaat Masala",
+        "amount": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      "Toss finely diced onion, tomato, green chili, and chaat masala.",
+      "Layer mixture and grated cheese on one half of each roti and fold.",
+      "Crisp in a buttered skillet 2 minutes per side until golden and gooey."
+    ],
+    "stepTimers": [
+      60,
+      0,
+      240
+    ],
+    "substitution": "Add crumbled paneer or boiled potato for extra heft.",
+    "tastes": [
+      "savory",
+      "comfort",
+      "spicy"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 216,
+    "name": "Artichoke, Spinach & Mozzarella Garlic Skillet Dip",
+    "cuisine": "American",
+    "time": "15 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Bubbly hot skillet of tender artichokes, wilted spinach, garlic, sour cream, and bubbling mozzarella.",
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&h=380&fit=crop&auto=format",
+    "cal": "320 cal",
+    "rating": 4.8,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Artichoke",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Spinach",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Sour Cream",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Mozzarella",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 3,
+        "unit": "cloves"
+      }
+    ],
+    "steps": [
+      "Sauté garlic, chopped artichoke hearts, and spinach until wilted.",
+      "Stir in sour cream and half the cheese until creamy.",
+      "Top with remaining mozzarella and parmesan; cover or broil 4 minutes until bubbly."
+    ],
+    "stepTimers": [
+      240,
+      120,
+      240
+    ],
+    "substitution": "Swap sour cream with Greek yogurt; serve with toasted baguette or veggies.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 217,
+    "name": "Fresh Daikon, Carrot & Cucumber Sesame Salad",
+    "cuisine": "Japanese",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Crunchy pickled-style julienned daikon radish, carrot, and cucumber tossed in rice vinegar and sesame oil.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&h=380&fit=crop&auto=format",
+    "cal": "140 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Daikon Radish",
+        "amount": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Carrot",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cucumber",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Rice Vinegar",
+        "amount": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Sesame Oil",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Scallion",
+        "amount": 2,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Thinly julienne daikon radish, carrot, and cucumber.",
+      "Whisk rice vinegar, sesame oil, a pinch of salt, and a touch of honey or sugar.",
+      "Toss vegetables with dressing, rest 5 minutes to lightly pickle, and top with scallions."
+    ],
+    "stepTimers": [
+      180,
+      60,
+      300
+    ],
+    "substitution": "Use regular radish if out of daikon.",
+    "tastes": [
+      "fresh",
+      "tangy",
+      "sweet"
+    ],
+    "effort": "lazy"
+  },
+  {
+    "id": 218,
+    "name": "Comforting Bottle Gourd (Lauki) Dal",
+    "cuisine": "Indian",
+    "time": "24 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegan",
+      "Vegetarian",
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Light, nourishing lentil stew simmered with tender bottle gourd cubes, cumin, ginger, and tomatoes.",
+    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&h=380&fit=crop&auto=format",
+    "cal": "250 cal",
+    "rating": 4.7,
+    "match": 95,
+    "accent": "#FFD5C2",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Bottle Gourd",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Moong Dal",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cumin Seeds",
+        "amount": 1,
+        "unit": "tsp"
+      },
+      {
+        "name": "Turmeric",
+        "amount": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "Ginger",
+        "amount": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Simmer diced bottle gourd, rinsed moong dal, turmeric, and tomato until soft.",
+      "Temper cumin seeds and grated ginger in oil or ghee.",
+      "Swirl tempering into the dal and finish with fresh coriander."
+    ],
+    "stepTimers": [
+      1080,
+      90,
+      0
+    ],
+    "substitution": "Swap bottle gourd with zucchini for a quick twist.",
+    "tastes": [
+      "comfort",
+      "savory"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 219,
+    "name": "Smoky Poblano, Corn & Cheese Rajas",
+    "cuisine": "Mexican",
+    "time": "18 min",
+    "difficulty": "Easy",
+    "tags": [
+      "Vegetarian",
+      "Gluten-free"
+    ],
+    "desc": "Blistered strips of mild poblano pepper simmered with sweet corn, onions, sour cream, and melted cheese.",
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&h=380&fit=crop&auto=format",
+    "cal": "340 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F5D66F",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Poblano Pepper",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Sweet Corn",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 1,
+        "unit": ""
+      },
+      {
+        "name": "Sour Cream",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cheese",
+        "amount": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      }
+    ],
+    "steps": [
+      "Char sliced poblano peppers and onion in a hot skillet until blistered and tender.",
+      "Add sweet corn and garlic; cook 3 minutes.",
+      "Lower heat, stir in sour cream and cheese until creamy; serve with warm tortillas."
+    ],
+    "stepTimers": [
+      480,
+      180,
+      120
+    ],
+    "substitution": "Use green bell pepper + a pinch of jalapeño if out of poblanos.",
+    "tastes": [
+      "creamy",
+      "savory",
+      "spicy"
+    ],
+    "effort": "easy"
+  },
+  {
+    "id": 220,
+    "name": "Spiced Indian Mutton Curry",
+    "cuisine": "Indian",
+    "time": "45 min",
+    "difficulty": "Hard",
+    "tags": [
+      "High-protein",
+      "Gluten-free"
+    ],
+    "desc": "Slow-braised rich mutton simmered in caramelized onion, yogurt, whole cardamom, cloves, and garam masala.",
+    "image": "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=380&fit=crop&auto=format",
+    "cal": "520 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#C9DCC5",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Mutton",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Onion",
+        "amount": 2,
+        "unit": ""
+      },
+      {
+        "name": "Yogurt",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Ginger",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Garlic",
+        "amount": 5,
+        "unit": "cloves"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "Cardamom",
+        "amount": 3,
+        "unit": "pods"
+      }
+    ],
+    "steps": [
+      "Temper cardamom and cloves in oil; caramelize sliced onions deeply brown.",
+      "Add ginger, garlic, and mutton pieces; sear on medium-high heat for 8 minutes.",
+      "Fold in whisked yogurt, tomatoes, and garam masala; simmer covered 30 minutes until fork-tender."
+    ],
+    "stepTimers": [
+      480,
+      480,
+      1800
+    ],
+    "substitution": "Use lamb shoulder or beef stew meat with the same spices.",
+    "tastes": [
+      "spicy",
+      "savory",
+      "comfort"
+    ],
+    "effort": "chef"
+  },
+  {
+    "id": 221,
+    "name": "Crispy Crab & Scallion Omelette",
+    "cuisine": "Thai",
+    "time": "10 min",
+    "difficulty": "Easy",
+    "tags": [
+      "High-protein",
+      "Gluten-free",
+      "Dairy-free"
+    ],
+    "desc": "Golden lacy Thai-style puffy omelette brimming with sweet crab meat, scallions, garlic, and fish sauce.",
+    "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?w=600&h=380&fit=crop&auto=format",
+    "cal": "320 cal",
+    "rating": 4.9,
+    "match": 95,
+    "accent": "#F6C8D0",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Crab",
+        "amount": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Eggs",
+        "amount": 4,
+        "unit": ""
+      },
+      {
+        "name": "Scallion",
+        "amount": 3,
+        "unit": ""
+      },
+      {
+        "name": "Fish Sauce",
+        "amount": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "Garlic",
+        "amount": 2,
+        "unit": "cloves"
+      },
+      {
+        "name": "Cooking Oil",
+        "amount": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      "Whisk eggs briskly with fish sauce, crab meat, and sliced scallions until frothy.",
+      "Heat oil in a wok until shimmering and pour in the egg mixture.",
+      "Fry 2 minutes per side until edges puff lacy and golden; serve over jasmine rice with sriracha."
+    ],
+    "stepTimers": [
+      60,
+      60,
+      240
+    ],
+    "substitution": "Swap crab with chopped shrimp or prawns.",
+    "tastes": [
+      "savory",
+      "fresh"
+    ],
+    "effort": "easy"
   }
 ]
