@@ -120,6 +120,34 @@ export async function recognizeFridgePhoto(file: File): Promise<{ ingredients: I
   }
 }
 
+export interface IngredientSuggestion {
+  name: string
+  alias?: string | null
+  emoji: string
+  shelf: 'use_first' | 'fresh_finds'
+  category: string
+}
+
+/**
+ * Live typo-tolerant ingredient autocomplete over regional aliases + 3,849-item ML vocabulary.
+ */
+export async function suggestIngredients(query: string, limit: number = 8): Promise<IngredientSuggestion[]> {
+  const q = query.trim()
+  if (!q) return []
+  try {
+    const res = await fetch(`${API_BASE}/ingredients/suggest?q=${encodeURIComponent(q)}&limit=${limit}`, {
+      signal: AbortSignal.timeout(2500),
+    })
+    if (res.ok) {
+      const data = await res.json()
+      if (Array.isArray(data)) return data
+    }
+  } catch {
+    // Silent fallback when offline
+  }
+  return []
+}
+
 /**
  * Normalize and clean manually typed ingredients.
  */
