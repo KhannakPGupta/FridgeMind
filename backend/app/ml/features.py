@@ -1,13 +1,14 @@
 """Pure data-driven feature extraction for FridgeMind's ML Learning-to-Rank pipeline.
 
 Uses corpus-learned IDF salience, 64-d SPPMI+SVD distributional embeddings,
-ML character n-gram vocabulary resolution, and real community engagement signals
-(review counts & Bayesian-smoothed ratings) — zero hardcoded role/rubric weights.
+ML character n-gram vocabulary resolution, quantity-aware pantry sufficiency,
+and real community engagement signals (review counts & Bayesian-smoothed ratings).
 """
 
 import math
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Dict, List, Optional, Set, Tuple
 import numpy as np
 
@@ -38,6 +39,7 @@ FEATURE_NAMES: List[str] = [
     "dense_emb_cosine",
     "emb_missing_sub_sim",
     "exact_match_ratio",
+    "quantity_sufficiency",
     "use_first_rescue_ratio",
     "use_first_count_norm",
     "taste_overlap",
@@ -46,6 +48,15 @@ FEATURE_NAMES: List[str] = [
     "log_review_count",
     "bayesian_rating",
 ]
+
+_STRAY_LEADING_UNITS_RE = re.compile(
+    r"^(?:cups?|cubes?|cans?|jars?|packages?|boxes?|bags?|tbsp|tsp|ounces?|oz|pounds?|lbs?|slices?|cloves?|stalks?|bunches?)\s+",
+    re.IGNORECASE,
+)
+
+_UNICODE_FRACTIONS = {
+    "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 0.33, "⅔": 0.67, "⅛": 0.125,
+}
 
 
 @dataclass
@@ -62,6 +73,7 @@ class IngredientMatchDetails:
     pantry_utilization: float
     emb_missing_sub_sim: float
     exact_match_ratio: float
+    quantity_sufficiency: float
     use_first_rescue_ratio: float
     matched_count: int
     total_count: int
@@ -69,7 +81,7 @@ class IngredientMatchDetails:
     matched_names: List[str]
     missing_names: List[str]
     rescued_use_first: List[str]
-    learned_soft_swaps: List[Tuple[str, str, float]]  # (missing_raw, pantry_raw, emb_sim)
+    learned_soft_swaps: List[Tuple[str, str, float]]
 
 
 def parse_minutes(time_str: Optional[str], default: int = 20) -> Optional[int]:
@@ -85,16 +97,75 @@ def parse_minutes(time_str: Optional[str], default: int = 20) -> Optional[int]:
     return default
 
 
-def resolve_canonical_token(raw_name: str, emb_model: Optional[IngredientEmbeddingModel] = None) -> str:
-    """Resolve raw ingredient text using canonical key + ML character n-gram fallback."""
-    key = canonical_ingredient_key(raw_name)
+def parse_qty_string_to_grams(name: str, qty_str: Optional[str]) -> Optional[float]:
+    """Parse user pantry quantity string (e.g. '6', '500ml', '200g', '½ loaf') into approx grams."""
+    if not qty_str:
+        return None
+    text = str(qty_str).strip().lower()
+    if not text:
+        return None
+
+    amount = 0.0
+    for ch, val in _UNICODE_FRACTIONS.items():
+        if ch in text:
+            amount += val
+            text = text.replace(ch, " ")
+
+    m = re.match(r"^\s*(\d+(?:\.\d+)?(?:/\d+)?)\s*(.*)$", text)
+    rest = text.strip()
+    if m:
+        num_s = m.group(1)
+        if "/" in num_s:
+            a, b = num_s.split("/", 1)
+            try:
+                amount += float(a) / max(1e-6, float(b))
+            except ValueError:
+                pass
+        else:
+            try:
+                amount += float(num_s)
+            except ValueError:
+                pass
+        rest = m.group(2).strip()
+
+    if amount <= 0:
+        return None
+
+    # Treat bare default "1" on non-countable bulk items as unspecified unless countable
+    if not rest and abs(amount - 1.0) < 1e-6:
+        nl = name.lower()
+        if not any(c in nl for c in ("egg", "tomato", "onion", "potato", "avocado", "lemon", "lime", "bell pepper", "tortilla")):
+            return None
+
+    unit = rest.split()[0] if rest else ""
+    if unit in ("loaf", "loaves"):
+        return amount * 450.0
+
+    from backend.app.services.nutrition_service import convert_ingredient_to_grams
+    return convert_ingredient_to_grams(name, amount, unit)
+
+
+@lru_cache(maxsize=8192)
+def _cached_resolve_token(raw_name: str, vocab_size: int) -> str:
+    cleaned = _STRAY_LEADING_UNITS_RE.sub("", raw_name.strip())
+    if re.search(r"\bsalt\s+and\s+(?:ground\s+)?(?:black\s+)?pepper\b", cleaned, re.IGNORECASE):
+        return "salt"
+    key = canonical_ingredient_key(cleaned)
     if not key:
         return ""
-    model = emb_model or get_embedding_model()
+    model = get_embedding_model()
     if key in model.token_to_idx:
         return key
     resolved = model.resolve_to_vocab(key, min_sim=0.76)
     return resolved or key
+
+
+def resolve_canonical_token(raw_name: str, emb_model: Optional[IngredientEmbeddingModel] = None) -> str:
+    """Resolve raw ingredient text using canonical key + ML character n-gram fallback (cached)."""
+    if not raw_name or not raw_name.strip():
+        return ""
+    model = emb_model or get_embedding_model()
+    return _cached_resolve_token(raw_name.strip(), len(model.vocab))
 
 
 def recipe_to_canonical_doc(recipe: Dict[str, Any], emb_model: Optional[IngredientEmbeddingModel] = None) -> str:
@@ -119,9 +190,15 @@ def analyze_ingredient_match(
     pantry_keys: Set[str],
     use_first_keys: Optional[Set[str]] = None,
     emb_model: Optional[IngredientEmbeddingModel] = None,
+    pantry_grams_map: Optional[Dict[str, float]] = None,
+    pre_resolved: Optional[List[Tuple[str, str, float, float, str]]] = None,
 ) -> IngredientMatchDetails:
-    """Compute corpus-IDF and distributional-embedding ingredient match statistics."""
-    if not recipe_ingredients:
+    """Compute corpus-IDF, quantity-sufficiency, and embedding match statistics.
+
+    Accepts optional `pre_resolved` tuples `(raw_name, resolved_key, idf, amount, unit)`
+    from the in-memory recipe cache for sub-millisecond per-candidate scoring.
+    """
+    if not recipe_ingredients and not pre_resolved:
         return IngredientMatchDetails(
             idf_coverage=0.0,
             idf_pantry_util=0.0,
@@ -133,6 +210,7 @@ def analyze_ingredient_match(
             pantry_utilization=0.0,
             emb_missing_sub_sim=0.0,
             exact_match_ratio=0.0,
+            quantity_sufficiency=1.0,
             use_first_rescue_ratio=0.0,
             matched_count=0,
             total_count=0,
@@ -145,8 +223,8 @@ def analyze_ingredient_match(
 
     model = emb_model or get_embedding_model()
     use_first = use_first_keys or set()
+    p_grams = pantry_grams_map or {}
 
-    # Precompute pantry IDF sum & embedding vectors once
     pantry_idfs = {pk: model.get_idf(pk) for pk in pantry_keys}
     total_pantry_idf = sum(pantry_idfs.values())
     pantry_vecs = {pk: model.get_vector(pk) for pk in pantry_keys}
@@ -156,6 +234,7 @@ def analyze_ingredient_match(
     matched_idfs: List[float] = []
     missing_idfs: List[float] = []
     missing_sub_sims: List[float] = []
+    qty_ratios: List[float] = []
 
     exact_matches = 0
     matched_names: List[str] = []
@@ -166,16 +245,25 @@ def analyze_ingredient_match(
     used_pantry_keys: Set[str] = set()
     rescued_pantry_keys: Set[str] = set()
 
-    for item in recipe_ingredients:
-        raw_name = str(item.get("name", "") if isinstance(item, dict) else getattr(item, "name", "")).strip()
-        if not raw_name:
-            continue
+    if pre_resolved is not None:
+        items_iter = pre_resolved
+    else:
+        items_iter = []
+        for item in recipe_ingredients:
+            raw_name = str(item.get("name", "") if isinstance(item, dict) else getattr(item, "name", "")).strip()
+            if not raw_name:
+                continue
+            r_key = resolve_canonical_token(raw_name, model)
+            r_idf = model.get_idf(r_key)
+            amt = float(item.get("amount", 0.0) if isinstance(item, dict) else getattr(item, "amount", 0.0) or 0.0)
+            unit = str(item.get("unit", "") if isinstance(item, dict) else getattr(item, "unit", "") or "")
+            items_iter.append((raw_name, r_key, r_idf, amt, unit))
 
-        r_key = resolve_canonical_token(raw_name, model)
-        r_idf = model.get_idf(r_key)
+    from backend.app.services.nutrition_service import convert_ingredient_to_grams
+
+    for raw_name, r_key, r_idf, r_amt, r_unit in items_iter:
         recipe_total_idf += r_idf
 
-        # Check exact canonical match or safe taxonomy equivalence
         best_p_key: Optional[str] = None
         best_strength = 0.0
         for p_key in pantry_keys:
@@ -196,11 +284,17 @@ def analyze_ingredient_match(
             if best_p_key in use_first:
                 rescued_use_first.append(raw_name)
                 rescued_pantry_keys.add(best_p_key)
+
+            # Quantity sufficiency check when both pantry and recipe have valid quantities
+            have_g = p_grams.get(best_p_key)
+            if have_g is not None and r_amt > 0:
+                need_g = convert_ingredient_to_grams(raw_name, r_amt, r_unit)
+                if need_g > 0:
+                    qty_ratios.append(min(1.0, have_g / need_g))
         else:
             missing_names.append(raw_name)
             missing_idfs.append(r_idf)
 
-            # Data-driven soft substitutability via learned 64-d distributional embeddings
             r_vec = model.get_vector(r_key)
             best_sub_sim = 0.0
             best_sub_pk: Optional[str] = None
@@ -229,6 +323,7 @@ def analyze_ingredient_match(
     pantry_util = (len(used_pantry_keys) / len(pantry_keys)) if pantry_keys else 0.0
     exact_ratio = (exact_matches / matched_cnt) if matched_cnt > 0 else 0.0
     use_first_ratio = (len(rescued_pantry_keys) / len(use_first)) if use_first else 0.0
+    qty_sufficiency = float(np.mean(qty_ratios)) if qty_ratios else (1.0 if matched_cnt > 0 else 0.0)
 
     return IngredientMatchDetails(
         idf_coverage=round(min(1.0, idf_cov), 4),
@@ -241,6 +336,7 @@ def analyze_ingredient_match(
         pantry_utilization=round(min(1.0, pantry_util), 4),
         emb_missing_sub_sim=round(float(np.mean(missing_sub_sims)) if missing_sub_sims else 1.0, 4),
         exact_match_ratio=round(exact_ratio, 4),
+        quantity_sufficiency=round(min(1.0, max(0.0, qty_sufficiency)), 4),
         use_first_rescue_ratio=round(min(1.0, use_first_ratio), 4),
         matched_count=matched_cnt,
         total_count=total_cnt,
@@ -306,14 +402,13 @@ def extract_feature_vector(
     tfidf_cosine: float = 0.0,
     dense_emb_cosine: float = 0.0,
 ) -> np.ndarray:
-    """Build the 22-dimensional data-driven feature vector for LightGBM LambdaRank."""
+    """Build the 23-dimensional data-driven feature vector for LightGBM LambdaRank."""
     taste_score = compute_taste_score(recipe.get("tastes", []), preferences.tastes)
     effort_score = compute_effort_score(recipe.get("effort", "easy"), preferences.effort)
     time_fit = compute_time_fit_score(recipe.get("time", "20 min"), preferences.time)
 
     review_count = int(recipe.get("review_count", 0) or 0)
     rating = float(recipe.get("rating", 4.5) or 4.5)
-    # Bayesian smoothed rating (prior = 4.5 across 10 pseudo-reviews)
     bayesian_rating = ((rating * review_count) + (4.5 * 10.0)) / (review_count + 10.0) / 5.0
     log_reviews = min(1.0, math.log1p(review_count) / 8.0)
 
@@ -334,6 +429,7 @@ def extract_feature_vector(
             float(max(0.0, min(1.0, dense_emb_cosine))),
             match.emb_missing_sub_sim,
             match.exact_match_ratio,
+            match.quantity_sufficiency,
             match.use_first_rescue_ratio,
             float(min(3, len(match.rescued_use_first))) / 3.0,
             taste_score,
@@ -362,3 +458,20 @@ def pantry_items_to_keys(
         if getattr(item, "shelf", None) == "use_first":
             use_first_keys.add(key)
     return pantry_keys, use_first_keys
+
+
+def pantry_items_to_grams(
+    pantry: List[IngredientItem],
+    emb_model: Optional[IngredientEmbeddingModel] = None,
+) -> Dict[str, float]:
+    """Build canonical_key -> available grams map for quantity-aware matching."""
+    model = emb_model or get_embedding_model()
+    out: Dict[str, float] = {}
+    for item in pantry:
+        key = resolve_canonical_token(item.name, model)
+        if not key:
+            continue
+        grams = parse_qty_string_to_grams(item.name, getattr(item, "qty", None))
+        if grams is not None and grams > 0:
+            out[key] = out.get(key, 0.0) + grams
+    return out

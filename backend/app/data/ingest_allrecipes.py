@@ -101,17 +101,23 @@ def _parse_amount(qty_str: str) -> float:
     return round(total, 2) if total > 0 else 1.0
 
 
+LEADING_UNIT_CLEAN_RE = re.compile(
+    rf"^(?:(?:to|\d+|[-/¼½¾⅓⅔⅛]+)\s+)*({UNITS_PATTERN})\b\s*(?:of\s+)?",
+    re.IGNORECASE,
+)
+
+
 def parse_allrecipes_ingredient_line(line: str) -> Optional[Dict[str, Any]]:
     """Parse a raw Allrecipes ingredient string into clean {name, amount, unit}."""
     raw = line.strip()
     if not raw or len(raw) < 2:
         return None
 
-    # Normalize thin spaces & brand symbols
+    # Normalize thin spaces, brand symbols, and range phrases like '1 to 2 cups'
     text = raw.replace("\u2009", " ").replace("\xa0", " ")
     text = BRAND_CLEAN_RE.sub("", text)
-    # Remove parenthetical notes like "(8 ounce)" or "(such as ...)"
     text = re.sub(r"\([^)]*\)", " ", text)
+    text = re.sub(r"(\d+)\s+to\s+(\d+)", r"\2", text, flags=re.IGNORECASE)
 
     # Extract leading quantity + optional unit
     m = re.match(
@@ -129,28 +135,31 @@ def parse_allrecipes_ingredient_line(line: str) -> Optional[Dict[str, Any]]:
             unit = (m.group(2) or "").strip().rstrip(".").lower()
             rest = m.group(3).strip()
 
-    # Strip trailing comma clauses (e.g. ", minced", ", divided", ", cut into cubes")
+    # Strip trailing comma clauses & any leftover leading unit words (e.g. 'cups arborio rice', 'cubes chicken bouillon')
     rest = rest.split(",")[0].strip()
     rest = re.sub(r"^of\s+", "", rest, flags=re.IGNORECASE).strip()
-    # Clean prep adjectives
+    rest = LEADING_UNIT_CLEAN_RE.sub("", rest).strip()
+
+    # Preserve compound 'sun-dried' before noise removal
+    rest = re.sub(r"\bsun[\s-]+dried\b", "sun_dried", rest, flags=re.IGNORECASE)
     cleaned = PREP_NOISE_WORDS.sub(" ", rest)
+    cleaned = cleaned.replace("sun_dried", "sun-dried")
     cleaned = re.sub(r"[^a-zA-Z0-9\s'-]", " ", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
 
-    # If stripping was too aggressive, fall back to pre-noise phrase
+    # Clean compound salt & pepper seasoning
+    if re.search(r"\bsalt\s+and\s+(?:ground\s+)?(?:black\s+)?pepper\b", cleaned, re.IGNORECASE):
+        cleaned = "Salt"
+
     if len(cleaned) < 2:
-        cleaned = re.sub(r"[^a-zA-Z0-9\s'-]", " ", rest)
+        cleaned = re.sub(r"[^a-zA-Z0-9\s'-]", " ", rest.replace("sun_dried", "sun-dried"))
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
 
     if len(cleaned) < 2 or len(cleaned) > 48:
         return None
 
-    # Skip pure non-ingredient instructions
-    if cleaned.lower() in ("to taste", "as needed", "water as needed", "salt and pepper", "cooking spray"):
-        if "salt" in cleaned.lower():
-            cleaned = "Salt"
-        else:
-            return None
+    if cleaned.lower() in ("to taste", "as needed", "water as needed", "cooking spray"):
+        return None
 
     return {
         "name": cleaned.title(),

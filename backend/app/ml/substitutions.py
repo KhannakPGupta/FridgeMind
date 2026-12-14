@@ -6,6 +6,7 @@ Keyed strictly by canonical normalizer keys so plurals and regional aliases
 (e.g., Tomatoes, Curd, Dahi, Eggs, Heavy Cream) always resolve cleanly.
 """
 
+from functools import lru_cache
 from typing import List, Dict, Any, Optional, Tuple, Set
 import re
 
@@ -526,25 +527,26 @@ def find_canonical_key(name: str) -> Optional[str]:
     return None
 
 
-def get_substitutions_for_ingredient(ingredient_name: str) -> List[SubstitutionOption]:
-    """Retrieve culinary substitutions: curated culinary ratios + ML-discovered distributional swaps."""
+@lru_cache(maxsize=2048)
+def _cached_substitutions_for_ingredient(normalized_name: str) -> Tuple[SubstitutionOption, ...]:
+    """Cached curated + ML-discovered substitutions keyed by lowercased ingredient name."""
     options: List[SubstitutionOption] = []
     seen_subs: Set[str] = set()
 
     # 1. Include curated ratio/culinary-note swaps when known
-    key = find_canonical_key(ingredient_name)
+    key = find_canonical_key(normalized_name)
     if key and key in CULINARY_SUBSTITUTION_DATA:
         for item in CULINARY_SUBSTITUTION_DATA[key]:
             sub_lower = item["substitute"].strip().lower()
             seen_subs.add(sub_lower)
             options.append(
                 SubstitutionOption(
-                    original=ingredient_name.strip().title(),
+                    original=normalized_name.title(),
                     substitute=item["substitute"],
                     ratio=item["ratio"],
                     flavor_impact=item["flavor_impact"],
                     notes=item["notes"],
-                    dietary_tags=item.get("dietary_tags", []),
+                    dietary_tags=list(item.get("dietary_tags", [])),
                 )
             )
 
@@ -552,14 +554,14 @@ def get_substitutions_for_ingredient(ingredient_name: str) -> List[SubstitutionO
     try:
         from backend.app.ml.embeddings import get_embedding_model
         emb_model = get_embedding_model()
-        learned = emb_model.discover_substitutes(ingredient_name, top_k=4)
+        learned = emb_model.discover_substitutes(normalized_name, top_k=4)
         for cand_token, affinity in learned:
             if cand_token.lower() in seen_subs or affinity < 0.38:
                 continue
             seen_subs.add(cand_token.lower())
             options.append(
                 SubstitutionOption(
-                    original=ingredient_name.strip().title(),
+                    original=normalized_name.title(),
                     substitute=cand_token.title(),
                     ratio="1:1 (adjust to taste)",
                     flavor_impact=f"ML culinary affinity {int(affinity * 100)}%",
@@ -572,7 +574,15 @@ def get_substitutions_for_ingredient(ingredient_name: str) -> List[SubstitutionO
     except Exception:
         pass
 
-    return options
+    return tuple(options)
+
+
+def get_substitutions_for_ingredient(ingredient_name: str) -> List[SubstitutionOption]:
+    """Retrieve culinary substitutions: curated culinary ratios + ML-discovered distributional swaps."""
+    norm = ingredient_name.strip().lower()
+    if not norm:
+        return []
+    return [opt.model_copy(deep=True) for opt in _cached_substitutions_for_ingredient(norm)]
 
 
 def find_pantry_substitute_for_key(missing_key: str, pantry_keys: Set[str]) -> Optional[str]:

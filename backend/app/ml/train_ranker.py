@@ -221,9 +221,27 @@ def train_and_save_pipeline(
     if len(recipes) < 20:
         raise ValueError(f"Need at least 20 recipes to train ML ranker, got {len(recipes)}")
 
-    # 2. Build full-catalog sparse TF-IDF and dense 64-d culinary embedding retrieval matrices
+    # 2. Build full-catalog sparse TF-IDF, dense 64-d embeddings, and signature-verified resolved token cache
     recipe_ids = [int(r["id"]) for r in recipes]
     id_to_idx = {rid: idx for idx, rid in enumerate(recipe_ids)}
+
+    recipe_signatures: Dict[int, Tuple[str, ...]] = {}
+    recipe_resolved_cache: Dict[int, List[Tuple[str, str, float, float, str]]] = {}
+    for r in recipes:
+        rid = int(r["id"])
+        ings = r.get("ingredients", [])
+        recipe_signatures[rid] = tuple(str(i.get("name", "")).strip().lower() for i in ings)
+        resolved_list = []
+        for item in ings:
+            raw_name = str(item.get("name", "")).strip()
+            if not raw_name:
+                continue
+            r_key = resolve_canonical_token(raw_name, emb_model)
+            r_idf = emb_model.get_idf(r_key)
+            amt = float(item.get("amount", 0.0) or 0.0)
+            unit = str(item.get("unit", "") or "")
+            resolved_list.append((raw_name, r_key, r_idf, amt, unit))
+        recipe_resolved_cache[rid] = resolved_list
 
     corpus_docs = [recipe_to_canonical_doc(r, emb_model) for r in recipes]
     vectorizer = TfidfVectorizer(
@@ -303,15 +321,27 @@ def train_and_save_pipeline(
                 # Shuffle candidate order inside every query group to eliminate positional tie bias
                 rng.shuffle(cand_list)
 
+                # Sample realistic pantry quantities around the target recipe's amounts
+                from backend.app.services.nutrition_service import convert_ingredient_to_grams
+                pantry_grams: Dict[str, float] = {}
+                target_resolved = recipe_resolved_cache.get(int(target_recipe["id"]), [])
+                for raw_n, rk, _, ramt, runit in target_resolved:
+                    if rk in pantry_keys and ramt > 0:
+                        need_g = convert_ingredient_to_grams(raw_n, ramt, runit)
+                        pantry_grams[rk] = need_g * rng.uniform(0.95, 1.8)
+
                 q_X = []
                 q_y = []
                 for c_idx in cand_list:
                     cand_rec = recipes[c_idx]
+                    c_rid = int(cand_rec["id"])
                     match = analyze_ingredient_match(
                         cand_rec.get("ingredients", []),
                         pantry_keys,
                         use_first_keys,
                         emb_model=emb_model,
+                        pantry_grams_map=pantry_grams,
+                        pre_resolved=recipe_resolved_cache.get(c_rid),
                     )
                     feat = extract_feature_vector(
                         cand_rec,
@@ -439,10 +469,10 @@ def train_and_save_pipeline(
         for i in np.argsort(-importances)
     }
 
-    # 6. Serialize complete ML pipeline bundle
+    # 6. Serialize complete ML pipeline bundle (including signature-verified per-recipe cache)
     save_path.parent.mkdir(parents=True, exist_ok=True)
     artifact = {
-        "version": "3.0.0",
+        "version": "3.1.0",
         "model_type": "LightGBM_LambdaRank",
         "training_paradigm": "self_supervised_leave_k_out_plus_feedback",
         "feature_names": FEATURE_NAMES,
@@ -451,6 +481,8 @@ def train_and_save_pipeline(
         "recipe_ids": recipe_ids,
         "recipe_tfidf_matrix": recipe_tfidf_matrix,
         "recipe_dense_matrix": recipe_dense_matrix,
+        "recipe_signatures": recipe_signatures,
+        "recipe_resolved_cache": recipe_resolved_cache,
         "ranker": ranker,
         "calibrator": calibrator,
         "metrics": lgbm_metrics,

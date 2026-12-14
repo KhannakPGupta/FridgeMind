@@ -20,6 +20,7 @@ from backend.app.ml.features import (
     compute_time_fit_score,
     compute_practicality_score,
     extract_feature_vector,
+    pantry_items_to_grams,
     pantry_items_to_keys,
     parse_minutes,
     resolve_canonical_token,
@@ -163,19 +164,23 @@ def rank_recipes(
     pipeline = get_ml_pipeline()
     emb_model = pipeline.emb_model
     pantry_keys, use_first_keys = pantry_items_to_keys(pantry, emb_model=emb_model)
+    pantry_grams = pantry_items_to_grams(pantry, emb_model=emb_model)
 
-    # Vectorized sparse TF-IDF and 64-d dense culinary embedding similarities
+    # Vectorized sparse TF-IDF and 64-d dense culinary embedding similarities (signature-cached!)
     tfidf_sims, dense_sims = pipeline.compute_similarities(pantry_keys, recipes)
 
-    # Build 22-feature matrix across all candidates
+    # Build 23-feature matrix across all candidates using signature-verified pre-resolved caches
     match_details_list = []
     feature_rows = []
     for idx, r in enumerate(recipes):
+        cached_resolved = pipeline.get_cached_resolved_ingredients(r)
         details = analyze_ingredient_match(
             r.get("ingredients", []),
             pantry_keys,
             use_first_keys,
             emb_model=emb_model,
+            pantry_grams_map=pantry_grams,
+            pre_resolved=cached_resolved,
         )
         match_details_list.append(details)
         feat = extract_feature_vector(
