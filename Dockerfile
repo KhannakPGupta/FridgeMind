@@ -10,6 +10,7 @@ RUN npm ci || npm install
 
 # Copy configuration and source files
 COPY index.html vite.config.ts tsconfig.json ./
+COPY .figma/ ./.figma/
 COPY src/ ./src/
 
 # Compile static distribution bundle to /app/dist
@@ -22,9 +23,9 @@ RUN npm run build
 FROM python:3.13-slim AS production
 WORKDIR /app
 
-# Install curl for container health check
+# Install curl (healthcheck) and libgomp1 (OpenMP runtime required by LightGBM)
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl && \
+    apt-get install -y --no-install-recommends curl libgomp1 && \
     rm -rf /var/lib/apt/lists/*
 
 # Install backend dependencies
@@ -48,8 +49,8 @@ ENV PYTHONUNBUFFERED=1 \
 
 EXPOSE 8000
 
-# Automated container healthcheck
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+# Automated container healthcheck (allow 25s for ML artifact warmup on free tiers)
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
     CMD curl -f http://localhost:${PORT:-8000}/api/health || exit 1
 
 # Launch production server supporting dynamic cloud host $PORT
