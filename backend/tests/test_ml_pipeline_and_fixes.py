@@ -244,7 +244,7 @@ def test_ml_status_endpoint():
     assert resp.status_code == 200
     data = resp.json()
     assert data["model_type"] == "LightGBM_LambdaRank"
-    assert data["feature_count"] == 22
+    assert data["feature_count"] == 23
     assert data["catalog_size"] >= 4000
     assert data["embedding_vocab_size"] >= 1000
     assert data["baskets_trained"] >= 30000
@@ -273,4 +273,61 @@ def test_ml_discovered_substitutions_and_feedback_logging():
     fb_data = fb_resp.json()
     assert fb_data["status"] == "recorded"
     assert fb_data["total_feedback_events"] >= 1
+
+
+def test_ingredient_autocomplete_prefix_alias_and_typo():
+    """Verify live ML ingredient autocomplete handles prefix, regional alias, and spelling typos."""
+    r_prefix = client.get("/api/ingredients/suggest?q=pan&limit=6")
+    assert r_prefix.status_code == 200
+    names_prefix = [s["name"].lower() for s in r_prefix.json()]
+    assert any("paneer" in n for n in names_prefix)
+
+    r_alias = client.get("/api/ingredients/suggest?q=palak&limit=6")
+    assert r_alias.status_code == 200
+    names_alias = [s["name"].lower() for s in r_alias.json()]
+    assert any("spinach" in n for n in names_alias)
+
+    r_typo = client.get("/api/ingredients/suggest?q=brocoli&limit=6")
+    assert r_typo.status_code == 200
+    names_typo = [s["name"].lower() for s in r_typo.json()]
+    assert any("broccoli" in n for n in names_typo)
+
+
+def test_admin_key_guard_on_retrain():
+    """Verify X-Admin-Key blocks unauthorized retrain calls when ADMIN_API_KEY is configured."""
+    from backend.app.core.config import settings
+
+    original = settings.ADMIN_API_KEY
+    try:
+        settings.ADMIN_API_KEY = "test-secret-key-99"
+        r_no_hdr = client.post("/api/recipes/ml/retrain")
+        assert r_no_hdr.status_code == 401
+
+        r_wrong = client.post("/api/recipes/ml/retrain", headers={"X-Admin-Key": "wrong"})
+        assert r_wrong.status_code == 401
+    finally:
+        settings.ADMIN_API_KEY = original
+
+
+def test_quantity_sufficiency_scoring_and_second_pass_parser():
+    """Verify quantity_sufficiency rewards sufficient pantry quantities and parser strips stray ranges/units."""
+    from backend.app.data.ingest_allrecipes import parse_allrecipes_ingredient_line
+    from backend.app.ml.features import analyze_ingredient_match, parse_qty_string_to_grams
+
+    assert parse_qty_string_to_grams("Eggs", "1") < parse_qty_string_to_grams("Eggs", "6")
+
+    recipe_ings = [{"name": "Eggs", "amount": 6, "unit": "pcs"}]
+    low_match = analyze_ingredient_match(recipe_ings, {"egg"}, pantry_grams_map={"egg": parse_qty_string_to_grams("Eggs", "1")})
+    full_match = analyze_ingredient_match(recipe_ings, {"egg"}, pantry_grams_map={"egg": parse_qty_string_to_grams("Eggs", "6")})
+    assert full_match.quantity_sufficiency > low_match.quantity_sufficiency
+    assert full_match.quantity_sufficiency == 1.0
+    assert low_match.quantity_sufficiency < 0.3
+
+    parsed_range = parse_allrecipes_ingredient_line("1 to 2 cups arborio rice")
+    assert parsed_range is not None
+    assert parsed_range["name"].lower() == "arborio rice"
+
+    parsed_combo = parse_allrecipes_ingredient_line("salt and ground black pepper to taste")
+    assert parsed_combo is not None
+    assert parsed_combo["name"].lower() == "salt"
 
