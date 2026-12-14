@@ -1,5 +1,7 @@
 from typing import Optional, List
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Query, status
+from backend.app.core.config import settings
+from backend.app.core.logging import logger
 from backend.app.schemas.recipes import (
     RecommendRequest,
     RecommendResponse,
@@ -31,6 +33,28 @@ from backend.app.data.database import (
 router = APIRouter(prefix="/recipes", tags=["Recipes"])
 
 
+def verify_admin_key(x_admin_key: Optional[str] = Header(default=None)) -> None:
+    """Protect mutating ML/catalog endpoints when ADMIN_API_KEY is configured in environment."""
+    expected = settings.ADMIN_API_KEY.strip()
+    if expected and x_admin_key != expected:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing X-Admin-Key header.",
+        )
+
+
+def _background_retrain_ranker() -> None:
+    """Non-blocking background LambdaRank refresh triggered automatically by user feedback milestones."""
+    try:
+        logger.info("Auto-retrain threshold reached; refreshing LightGBM LambdaRank with new user feedback...")
+        recipes = get_all_recipes()
+        train_and_save_pipeline(recipes=recipes)
+        get_ml_pipeline(force_reload=True)
+        logger.info("Background ML LambdaRank retrain completed.")
+    except Exception as exc:
+        logger.warning("Background ML retrain failed: %s", exc)
+
+
 @router.post("/recommend", response_model=RecommendResponse)
 async def recommend_recipes(payload: RecommendRequest) -> RecommendResponse:
     """Recommend and rank recipes using the two-stage ML retrieval & LightGBM LambdaRank pipeline."""
@@ -43,8 +67,11 @@ async def recommend_recipes(payload: RecommendRequest) -> RecommendResponse:
 
 
 @router.post("/feedback", response_model=FeedbackResponse)
-async def log_recipe_feedback(payload: FeedbackRequest) -> FeedbackResponse:
-    """Log real user interactions (view/save/cook_complete/swap/skip) for online ML retraining."""
+async def log_recipe_feedback(
+    payload: FeedbackRequest,
+    background_tasks: BackgroundTasks,
+) -> FeedbackResponse:
+    """Log real user interactions (view/save/cook_complete/swap/skip) and auto-retrain on milestones."""
     fb_id = record_user_feedback(
         recipe_id=payload.recipe_id,
         action=payload.action,
@@ -52,10 +79,14 @@ async def log_recipe_feedback(payload: FeedbackRequest) -> FeedbackResponse:
         preferences=payload.preferences.model_dump(),
     )
     stats = get_catalog_stats()
+    total_events = stats.get("feedback_events", 0)
+    if total_events > 0 and total_events % settings.AUTO_RETRAIN_FEEDBACK_INTERVAL == 0:
+        background_tasks.add_task(_background_retrain_ranker)
+
     return FeedbackResponse(
         feedback_id=fb_id,
         status="recorded",
-        total_feedback_events=stats.get("feedback_events", 0),
+        total_feedback_events=total_events,
     )
 
 
@@ -99,7 +130,7 @@ async def get_ml_status():
     }
 
 
-@router.post("/ml/retrain")
+@router.post("/ml/retrain", dependencies=[Depends(verify_admin_key)])
 async def retrain_ml_model():
     """Retrain distributional ingredient embeddings and LightGBM LambdaRank on the latest catalog + user feedback."""
     emb_report = train_ingredient_embeddings()
@@ -118,7 +149,7 @@ async def get_stats():
     return get_catalog_stats()
 
 
-@router.post("/expand-catalog")
+@router.post("/expand-catalog", dependencies=[Depends(verify_admin_key)])
 async def expand_catalog(
     cuisines: Optional[list[str]] = Query(default=None, description="Optional list of cuisines to expand"),
     count_per_cuisine: int = Query(default=3, ge=1, le=15, description="Number of recipes to generate per cuisine"),

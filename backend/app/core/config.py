@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = Field(default="", description="Google Gemini API key")
     GEMINI_MODEL: str = "gemini-2.0-flash"
 
+    # Security & Online ML Retraining
+    ADMIN_API_KEY: str = Field(default="", description="Optional X-Admin-Key protecting retrain & catalog expansion endpoints")
+    AUTO_RETRAIN_FEEDBACK_INTERVAL: int = Field(default=50, ge=5, description="Trigger background ML retrain every N user feedback events")
+
     # CORS
     CORS_ORIGINS: Union[List[str], str] = [
         "http://localhost:8443",
