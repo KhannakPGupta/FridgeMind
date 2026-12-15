@@ -11,7 +11,6 @@
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5_Indexed-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/fts5.html)
 [![Tests Passing](https://img.shields.io/badge/Pytest-58%2F58_Passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](https://pytest.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 <br/>
 
@@ -212,9 +211,3 @@ backend\.venv\Scripts\python.exe -m pytest -v
 npm run typecheck
 npm run build
 ```
-
----
-
-## 📄 License
-
-This project is open-source and distributed under the [MIT License](LICENSE).
