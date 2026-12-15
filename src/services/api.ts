@@ -71,7 +71,8 @@ export interface NutritionSummary {
   }
 }
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '')
+const DEFAULT_API_BASE = import.meta.env.PROD ? '/api' : 'http://localhost:8000/api'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/+$/, '')
 
 /**
  * Upload a fridge photo to recognize ingredients via backend vision service.

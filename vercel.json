@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://fridgemind.onrender.com/api/$1"
+      "destination": "https://fridgemind-hxb6.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
